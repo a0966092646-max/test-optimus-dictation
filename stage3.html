@@ -180,45 +180,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .writing-canvas {
       touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
+    .pad-box { touch-action: none; }
   </style>
 <script>
-/* 柯博文國語聽寫基地 — 共用進度（localStorage，不可用時退回記憶體） */
 (function () {
-  var KEY = 'optimus_progress_v1';
+  var LKEY = 'optimus_lesson_v1';
+  var KEYS = { '2': 'optimus_progress_v1', '3': 'optimus_progress_L3' };
   var DEFAULT = { s1: 0, s2: 0, s3: 0, d1: false, d2: false, d3: false };
-  var mem = null;
+  var memLesson = null, mem = {};
+  function lessonId() {
+    try { var v = window.localStorage.getItem(LKEY); if (v === '2' || v === '3') return v; } catch (e) {}
+    return memLesson || '3';
+  }
+  function setLesson(id) { memLesson = id; try { window.localStorage.setItem(LKEY, id); } catch (e) {} }
+  function key() { return KEYS[lessonId()]; }
   function load() {
-    try {
-      var raw = window.localStorage.getItem(KEY);
-      var obj = raw ? JSON.parse(raw) : {};
-      return Object.assign({}, DEFAULT, obj);
-    } catch (e) { return Object.assign({}, DEFAULT, mem || {}); }
+    try { var raw = window.localStorage.getItem(key()); var obj = raw ? JSON.parse(raw) : {}; return Object.assign({}, DEFAULT, obj); }
+    catch (e) { return Object.assign({}, DEFAULT, mem[lessonId()] || {}); }
   }
-  function save(p) {
-    mem = p;
-    try { window.localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
-  }
+  function save(p) { mem[lessonId()] = p; try { window.localStorage.setItem(key(), JSON.stringify(p)); } catch (e) {} }
   window.OP = {
-    load: load,
-    /* 記錄該關最高得分 */
-    setScore: function (n, score) {
-      var p = load();
-      p['s' + n] = Math.max(p['s' + n], score);
-      save(p);
-    },
-    /* 標記該關完成 */
-    complete: function (n, score) {
-      var p = load();
-      if (typeof score === 'number') p['s' + n] = Math.max(p['s' + n], score);
-      p['d' + n] = true;
-      save(p);
-    },
+    lessonId: lessonId, setLesson: setLesson, load: load,
+    setScore: function (n, score) { var p = load(); p['s' + n] = Math.max(p['s' + n], score); save(p); },
+    complete: function (n, score) { var p = load(); if (typeof score === 'number') p['s' + n] = Math.max(p['s' + n], score); p['d' + n] = true; save(p); },
     total: function () { var p = load(); return p.s1 + p.s2 + p.s3; },
     reset: function () { save(Object.assign({}, DEFAULT)); }
   };
 })();
-
+</script>
+<script>
+window.LESSONS = {"2":{"id":"2","short":"翰林國語第二課《大風吹》","book":"翰林國語第一冊・第二課《大風吹》","quote":"第二課《大風吹》","title":"第二課：大風吹","heading":"二、大風吹","voiceName":"第二課大風吹","voice":"博派小戰士，準備好迎接第二課大風吹的聽寫任務了嗎？","speak":"第二課，大風吹。大風吹，大風吹，我們來玩大風吹。大風吹，大風吹，大風吹。我們不停的跑，大風不停的吹。","intro":"「博派小戰士！大風吹來了，只要通過認字、拼注音與聽寫決戰，就能收集 24 顆能量塊！」","stage3desc":"聽語音在手寫板寫出國字，完成特訓！","writeZhuyin":false,"quizNote":"","verse":["大風吹 大風吹","我們來玩大風吹","大風吹 大風吹 大風吹","我們不停的跑","大風不停的吹"],"chars":{"大":{"stack":["ㄉ","ㄚ"],"tone":"ˋ"},"風":{"stack":["ㄈ","ㄥ"],"tone":""},"吹":{"stack":["ㄔ","ㄨ","ㄟ"],"tone":""},"不":{"stack":["ㄅ","ㄨ"],"tone":"ˋ"},"停":{"stack":["ㄊ","ㄧ","ㄥ"],"tone":"ˊ"},"跑":{"stack":["ㄆ","ㄠ"],"tone":"ˇ"},"我":{"stack":["ㄨ","ㄛ"],"tone":"ˇ"},"們":{"stack":["ㄇ","ㄣ"],"tone":"˙"},"玩":{"stack":["ㄨ","ㄢ"],"tone":"ˊ"},"一":{"stack":["ㄧ"],"tone":"ˋ"},"起":{"stack":["ㄑ","ㄧ"],"tone":"ˇ"},"來":{"stack":["ㄌ","ㄞ"],"tone":"ˊ"},"的":{"stack":["ㄉ","ㄜ"],"tone":"˙"}},"words":["大風","吹","不停","跑","我們","玩","一起來","的"],"q1":[{"word":"大風","clue":"課文：「大風吹，大風吹」的大風","options":["大風","不停","我們","一起來"]},{"word":"吹","clue":"課文：「大風不停的吹」的吹","options":["跑","吹","玩","的"]},{"word":"不停","clue":"課文：「我們不停的跑」的不停","options":["大風","我們","不停","一起來"]},{"word":"跑","clue":"課文：「我們不停的跑」的跑","options":["玩","吹","的","跑"]},{"word":"我們","clue":"課文：「我們來玩大風吹」的我們","options":["我們","大風","不停","一起來"]},{"word":"玩","clue":"課文：「我們來玩大風吹」的玩","options":["吹","玩","跑","的"]},{"word":"一起來","clue":"邀請好朋友加入遊戲的「一起來」","options":["大風","不停","一起來","我們"]},{"word":"的","clue":"課文：「我們不停的跑」的輕聲「的」","options":["的","吹","玩","跑"]}],"extras":null},"3":{"id":"3","short":"翰林國語第三課《火車過山洞》","book":"翰林國語第一冊・第三課《火車過山洞》","quote":"第三課《火車過山洞》","title":"第三課：火車過山洞","heading":"三、火車過山洞","voiceName":"第三課火車過山洞","voice":"博派小戰士，準備好迎接第三課火車過山洞的聽寫小考了嗎？","speak":"第三課，火車過山洞。來來來，一起玩。你一個，我一個。一個又一個，做出小火車。一個又一個，堆出大山洞。嗚，嗚，嗚。火車過山洞，開開心心一起玩。","intro":"「博派小戰士！火車要過山洞了，只要通過認字、拼注音與聽寫決戰，就能收集 21 顆能量塊！」","stage3desc":"聽語音在手寫板寫出國字與注音，完成小考特訓！","writeZhuyin":true,"quizNote":"聽寫小考：每個詞語都要寫「國字＋注音」","verse":["來來來，一起玩，","你一個，我一個，","一個又一個，做出小火車，","一個又一個，堆出大山洞。","ㄨㄨㄨ——","火車過山洞，開開心心一起玩。"],"chars":{"火":{"stack":["ㄏ","ㄨ","ㄛ"],"tone":"ˇ"},"車":{"stack":["ㄔ","ㄜ"],"tone":""},"過":{"stack":["ㄍ","ㄨ","ㄛ"],"tone":"ˋ"},"山":{"stack":["ㄕ","ㄢ"],"tone":""},"洞":{"stack":["ㄉ","ㄨ","ㄥ"],"tone":"ˋ"},"你":{"stack":["ㄋ","ㄧ"],"tone":"ˇ"},"我":{"stack":["ㄨ","ㄛ"],"tone":"ˇ"},"一":{"stack":["ㄧ"],"tone":"ˋ"},"個":{"stack":["ㄍ","ㄜ"],"tone":"˙","orig":"ˋ"},"又":{"stack":["ㄧ","ㄡ"],"tone":"ˋ"},"做":{"stack":["ㄗ","ㄨ","ㄛ"],"tone":"ˋ"},"出":{"stack":["ㄔ","ㄨ"],"tone":""},"小":{"stack":["ㄒ","ㄧ","ㄠ"],"tone":"ˇ"},"大":{"stack":["ㄉ","ㄚ"],"tone":"ˋ"},"堆":{"stack":["ㄉ","ㄨ","ㄟ"],"tone":""},"開":{"stack":["ㄎ","ㄞ"],"tone":""},"心":{"stack":["ㄒ","ㄧ","ㄣ"],"tone":""},"來":{"stack":["ㄌ","ㄞ"],"tone":"ˊ"},"起":{"stack":["ㄑ","ㄧ"],"tone":"ˇ"},"玩":{"stack":["ㄨ","ㄢ"],"tone":"ˊ"},"高":{"stack":["ㄍ","ㄠ"],"tone":""},"興":{"stack":["ㄒ","ㄧ","ㄥ"],"tone":"ˋ"},"快":{"stack":["ㄎ","ㄨ","ㄞ"],"tone":"ˋ"},"樂":{"stack":["ㄌ","ㄜ"],"tone":"ˋ"},"安":{"stack":["ㄢ"],"tone":""},"靜":{"stack":["ㄐ","ㄧ","ㄥ"],"tone":"ˋ"},"急":{"stack":["ㄐ","ㄧ"],"tone":"ˊ"},"忙":{"stack":["ㄇ","ㄤ"],"tone":"ˊ"},"同":{"stack":["ㄊ","ㄨ","ㄥ"],"tone":"ˊ"},"學":{"stack":["ㄒ","ㄩ","ㄝ"],"tone":"ˊ"},"寫":{"stack":["ㄒ","ㄧ","ㄝ"],"tone":"ˇ"},"作":{"stack":["ㄗ","ㄨ","ㄛ"],"tone":"ˋ"},"業":{"stack":["ㄧ","ㄝ"],"tone":"ˋ"},"班":{"stack":["ㄅ","ㄢ"],"tone":""},"長":{"stack":["ㄓ","ㄤ"],"tone":"ˇ"},"進":{"stack":["ㄐ","ㄧ","ㄣ"],"tone":"ˋ"},"教":{"stack":["ㄐ","ㄧ","ㄠ"],"tone":""},"室":{"stack":["ㄕ"],"tone":"ˋ"},"枝":{"stack":["ㄓ"],"tone":""},"鉛":{"stack":["ㄑ","ㄧ","ㄢ"],"tone":""},"筆":{"stack":["ㄅ","ㄧ"],"tone":"ˇ"},"具":{"stack":["ㄐ","ㄩ"],"tone":"ˋ"},"的":{"stack":["ㄉ","ㄜ"],"tone":"˙"},"們":{"stack":["ㄇ","ㄣ"],"tone":"˙"}},"words":["火車","過","山洞","又一個","做出","堆出","開開心心"],"q1":[{"word":"火車","clue":"課文：「做出小火車」的火車","options":["山洞","火車","做出","堆出"]},{"word":"過","clue":"課文：「火車過山洞」的過","options":["個","洞","過","做"]},{"word":"山洞","clue":"課文：「堆出大山洞」的山洞","options":["火車","堆出","做出","山洞"]},{"word":"又一個","clue":"課文：「一個又一個」的又一個","options":["你一個","又一個","我一個","一起玩"]},{"word":"做出","clue":"課文：「做出小火車」的做出","options":["堆出","火車","山洞","做出"]},{"word":"堆出","clue":"課文：「堆出大山洞」的堆出","options":["山洞","堆出","做出","火車"]},{"word":"開開心心","clue":"課文：「開開心心一起玩」的開開心心","options":["高高興興","快快樂樂","安安靜靜","開開心心"]}],"extras":{"all":"火車過山洞個又做出小堆開心","write":{"心":4,"又":2,"火":4,"出":5,"車":7,"小":3,"山":3,"堆":11,"洞":9,"開":12,"個":10},"words":[["高興","高高興興"],["快樂","快快樂樂"],["開心","開開心心"]],"wordsNote":"把字疊起來，感覺更明顯。","count":[["一個","一個又一個"],["一枝","一枝又一枝"]],"countEx":["一枝又一枝的鉛筆","一個又一個的玩具"],"countNote":"加了「又」，讓人覺得數量變多了。","sentences":[["我們","開開心心","一起玩"],["同學","安安靜靜","寫作業"],["班長","急急忙忙","進教室"]],"sentenceNote":"用疊起來的語詞，說一說他們在做什麼？"}}};
+window.LS = window.LESSONS[OP.lessonId()];
+/* 取得某詞第 i 個字的注音（「一」依後一字自動變調：後面是四聲→ㄧˊ，其餘→ㄧˋ） */
+window.zyAt = function (str, i) {
+  var ch = str.charAt(i), base = LS.chars[ch];
+  if (ch === '一' && base) {
+    var nx = LS.chars[str.charAt(i + 1)];
+    if (nx) { var nt = nx.tone === '˙' ? (nx.orig || 'ˋ') : nx.tone; return { stack: ['ㄧ'], tone: nt === 'ˋ' ? 'ˊ' : 'ˋ' }; }
+  }
+  return base;
+};
+window.zyText = function (word) {
+  return word.split('').map(function (c, i) { var z = zyAt(word, i); if (!z) return c; return (z.tone === '˙' ? '˙' : '') + z.stack.join('') + (z.tone && z.tone !== '˙' ? z.tone : ''); }).join(' ');
+};
+document.addEventListener('DOMContentLoaded', function () {
+  document.title = document.title.replace('翰林國語第二課《大風吹》', LS.short);
+  document.querySelectorAll('[data-lesson-label]').forEach(function (el) { el.textContent = LS[el.getAttribute('data-lesson-label')]; });
+});
 </script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -234,7 +247,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex flex-col items-center text-center">
           <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">第三關：手寫聽寫決戰</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">翰林國語第二課《大風吹》</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant" data-lesson-label="short">翰林國語第二課《大風吹》</span>
         </div>
 
         <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-energon-gold-soft border-2 border-energon-gold">
@@ -328,23 +341,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const CHAR_DATA = {
-      '大': { stack: ['ㄉ', 'ㄚ'], tone: 'ˋ' },
-      '風': { stack: ['ㄈ', 'ㄥ'], tone: '' },
-      '吹': { stack: ['ㄔ', 'ㄨ', 'ㄟ'], tone: '' },
-      '不': { stack: ['ㄅ', 'ㄨ'], tone: 'ˋ' },
-      '停': { stack: ['ㄊ', 'ㄧ', 'ㄥ'], tone: 'ˊ' },
-      '跑': { stack: ['ㄆ', 'ㄠ'], tone: 'ˇ' },
-      '我': { stack: ['ㄨ', 'ㄛ'], tone: 'ˇ' },
-      '們': { stack: ['ㄇ', 'ㄣ'], tone: '˙' },
-      '玩': { stack: ['ㄨ', 'ㄢ'], tone: 'ˊ' },
-      '一': { stack: ['ㄧ'], tone: 'ˋ' },
-      '起': { stack: ['ㄑ', 'ㄧ'], tone: 'ˇ' },
-      '來': { stack: ['ㄌ', 'ㄞ'], tone: 'ˊ' },
-      '的': { stack: ['ㄉ', 'ㄜ'], tone: '˙' }
-    };
+    const CHAR_DATA = LS.chars;
 
-    const WORDS = ['大風', '吹', '不停', '跑', '我們', '玩', '一起來', '的'];
+    const WORDS = LS.words;
+
+    (function () {
+      var c = document.getElementById('progress-segments');
+      while (c.children.length > WORDS.length) c.removeChild(c.lastElementChild);
+      while (c.children.length < WORDS.length) c.appendChild(c.children[0].cloneNode(true));
+      document.getElementById('stage-score').textContent = '0 / ' + WORDS.length;
+    })();
 
     let currentIndex = 0;
     let score = 0;
@@ -379,11 +385,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function revealAnswer() {
       showAnswer = true;
       document.querySelectorAll('.trace-char').forEach(el => el.classList.remove('hidden'));
-      document.getElementById('feedback-status').textContent = `正確寫法已顯示：「${WORDS[currentIndex]}」`;
+      document.querySelectorAll('.zy-answer').forEach(el => el.classList.remove('hidden'));
+      document.getElementById('feedback-status').textContent = LS.writeZhuyin ? `正確寫法：「${WORDS[currentIndex]}」　注音：${zyText(WORDS[currentIndex])}` : `正確寫法已顯示：「${WORDS[currentIndex]}」`;
     }
 
-    function renderZhuyinCol(ch) {
-      const info = CHAR_DATA[ch];
+    function renderZhuyinCol(word, idx) {
+      const info = zyAt(word, idx);
       if (!info) return '';
       const stackHtml = info.stack.map(s => `<span>${s}</span>`).join('');
       if (info.tone === '˙') {
@@ -393,6 +400,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return `<span class="bopomofo-col text-light-primary"><span class="bopomofo-stack">${stackHtml}</span>${toneHtml}</span>`;
     }
 
+    function zhuyinPad(word, idx) {
+      return `<div class="pad-box relative w-14 h-36 sm:w-16 sm:h-44 rounded-xl bg-light-surface-container-low border-2 border-light-secondary overflow-hidden">
+        <div class="pointer-events-none absolute inset-x-0 top-1 text-center font-label text-label-sm text-light-outline-variant select-none">注音</div>
+        <div class="zy-answer hidden pointer-events-none absolute inset-0 flex items-center justify-center opacity-40">${renderZhuyinCol(word, idx)}</div>
+        <canvas id="zypad-${idx}" width="64" height="176" class="writing-canvas relative z-10 w-full h-full cursor-crosshair"></canvas>
+      </div>`;
+    }
+
     function initQuestion() {
       const word = WORDS[currentIndex];
       showAnswer = false;
@@ -400,8 +415,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       hasStroke = false;
 
       document.getElementById('question-counter').textContent = `第 ${currentIndex + 1} 題 / 共 ${WORDS.length} 題`;
-      document.getElementById('commander-message').textContent = '「聽聽看柯博文唸的詞語，對照右側直式注音，在方格裡寫出國字！」';
-      document.getElementById('feedback-status').textContent = '請用手指或觸控筆在田字格內書寫國字';
+      document.getElementById('commander-message').textContent = LS.writeZhuyin ? '「聽聽看柯博文唸的詞語，在左邊田字格寫出國字，再到右邊長方格寫出注音！」' : '「聽聽看柯博文唸的詞語，對照右側直式注音，在方格裡寫出國字！」';
+      document.getElementById('feedback-status').textContent = LS.writeZhuyin ? '請用手指或觸控筆寫出「國字」和「注音」' : '請用手指或觸控筆在田字格內書寫國字';
 
       const segs = document.getElementById('progress-segments').children;
       for (let i = 0; i < segs.length; i++) {
@@ -418,9 +433,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('btn-next-label').textContent = currentIndex === WORDS.length - 1 ? '完成全部闖關' : '前往下一題';
 
       const padRow = document.getElementById('writing-pad-row');
+      const big = LS.writeZhuyin ? 'w-36 h-36 sm:w-44 sm:h-44' : 'w-44 h-44';
       padRow.innerHTML = word.split('').map((ch, idx) => `
         <div class="flex items-center gap-gutter-sm">
-          <div class="relative w-44 h-44 rounded-xl bg-light-surface-container-low border-2 border-light-primary overflow-hidden">
+          <div class="pad-box relative ${big} rounded-xl bg-light-surface-container-low border-2 border-light-primary overflow-hidden">
             <!-- Crosshair grid lines -->
             <div class="pointer-events-none absolute inset-y-0 left-1/2 w-px border-l border-dashed border-light-outline-variant"></div>
             <div class="pointer-events-none absolute inset-x-0 top-1/2 h-px border-t border-dashed border-light-outline-variant"></div>
@@ -429,61 +445,94 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Drawing canvas -->
             <canvas id="pad-${idx}" width="176" height="176" class="writing-canvas relative z-10 w-full h-full cursor-crosshair"></canvas>
           </div>
-          ${renderZhuyinCol(ch)}
+          ${LS.writeZhuyin ? zhuyinPad(word, idx) : renderZhuyinCol(word, idx)}
         </div>
       `).join('');
 
-      word.split('').forEach((_, idx) => setupCanvas(document.getElementById(`pad-${idx}`)));
+      word.split('').forEach((_, idx) => {
+        setupCanvas(document.getElementById(`pad-${idx}`));
+        if (LS.writeZhuyin) setupCanvas(document.getElementById(`zypad-${idx}`));
+      });
     }
 
     function setupCanvas(canvas) {
       const ctx = canvas.getContext('2d');
-      ctx.lineWidth = 7;
+      /* 依螢幕解析度放大畫布，筆跡在高解析平板上才不會糊 */
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const r0 = canvas.getBoundingClientRect();
+      if (r0.width > 20 && r0.height > 20) {
+        canvas.width = Math.round(r0.width * dpr);
+        canvas.height = Math.round(r0.height * dpr);
+      }
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.strokeStyle = '#00288E';
+      ctx.fillStyle = '#00288E';
+      const isZy = canvas.id.indexOf('zypad') === 0;
+      let activeId = null, last = null;
 
-      let drawing = false;
+      function rect() { return canvas.getBoundingClientRect(); }
       function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        return {
-          x: (e.clientX - rect.left) * (canvas.width / rect.width),
-          y: (e.clientY - rect.top) * (canvas.height / rect.height)
-        };
+        const r = rect();
+        return { x: (e.clientX - r.left) * (canvas.width / (r.width || canvas.width)), y: (e.clientY - r.top) * (canvas.height / (r.height || canvas.height)) };
       }
+      function lineW() { const r = rect(); return (isZy ? 3.5 : 6) * (canvas.width / (r.width || canvas.width)); }
 
       canvas.addEventListener('pointerdown', e => {
-        drawing = true;
+        if (!e.isPrimary) return;          /* 忽略手掌等第二個觸點 */
+        e.preventDefault();
+        activeId = e.pointerId;
         hasStroke = true;
-        const pos = getPos(e);
+        canvas.dataset.drawn = '1';
+        last = getPos(e);
         ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-        canvas.setPointerCapture(e.pointerId);
+        ctx.arc(last.x, last.y, lineW() / 2, 0, Math.PI * 2);   /* 點一下也會留下筆跡 */
+        ctx.fill();
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       });
 
       canvas.addEventListener('pointermove', e => {
-        if (!drawing) return;
-        const pos = getPos(e);
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
+        if (e.pointerId !== activeId || !last) return;
+        e.preventDefault();
+        const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+        ctx.lineWidth = lineW();
+        evs.forEach(ev => {
+          const pos = getPos(ev);
+          ctx.beginPath();
+          ctx.moveTo(last.x, last.y);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+          last = pos;
+        });
       });
 
-      canvas.addEventListener('pointerup', () => { drawing = false; });
-      canvas.addEventListener('pointercancel', () => { drawing = false; });
+      function end(e) {
+        if (e.pointerId !== activeId) return;
+        activeId = null; last = null;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('pointercancel', end);
+      canvas.addEventListener('lostpointercapture', end);
+      /* 備援：部分舊版 Android 瀏覽器仍會用觸控事件捲動頁面 */
+      ['touchstart', 'touchmove'].forEach(n => canvas.addEventListener(n, e => e.preventDefault(), { passive: false }));
+      canvas.addEventListener('contextmenu', e => e.preventDefault());
     }
 
     function clearAllCanvases() {
       document.querySelectorAll('.writing-canvas').forEach(canvas => {
         const ctx = canvas.getContext('2d');
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        delete canvas.dataset.drawn;
       });
       hasStroke = false;
     }
 
     function submitWriting() {
       if (submitted) return;
-      if (!hasStroke) {
-        document.getElementById('feedback-status').textContent = '請先在田字格裡寫出國字喔！';
+      const pads = Array.from(document.querySelectorAll('.writing-canvas'));
+      if (LS.writeZhuyin ? !pads.every(c => c.dataset.drawn) : !hasStroke) {
+        document.getElementById('feedback-status').textContent = LS.writeZhuyin ? '每個字的國字和注音都要寫出來喔！' : '請先在田字格裡寫出國字喔！';
         return;
       }
       submitted = true;
@@ -492,7 +541,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('stage-score').textContent = `${score} / ${WORDS.length}`;
         OP.setScore(3, score);
       document.getElementById('commander-message').textContent = `「寫得太棒了！對照底下的『${WORDS[currentIndex]}』，再獲得 1 顆能量塊！」`;
-      document.getElementById('feedback-status').textContent = '已完成對答案，點擊「前往下一題」繼續！';
+      document.getElementById('feedback-status').textContent = LS.writeZhuyin ? `正確答案：「${WORDS[currentIndex]}」　注音：${zyText(WORDS[currentIndex])}　（對照後點「前往下一題」）` : '已完成對答案，點擊「前往下一題」繼續！';
       speakText('寫得太棒了，' + WORDS[currentIndex]);
 
       const nextBtn = document.getElementById('btn-next');

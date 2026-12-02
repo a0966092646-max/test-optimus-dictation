@@ -186,42 +186,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </style>
 <script>
-/* 柯博文國語聽寫基地 — 共用進度（localStorage，不可用時退回記憶體） */
 (function () {
-  var KEY = 'optimus_progress_v1';
+  var LKEY = 'optimus_lesson_v1';
+  var KEYS = { '2': 'optimus_progress_v1', '3': 'optimus_progress_L3' };
   var DEFAULT = { s1: 0, s2: 0, s3: 0, d1: false, d2: false, d3: false };
-  var mem = null;
+  var memLesson = null, mem = {};
+  function lessonId() {
+    try { var v = window.localStorage.getItem(LKEY); if (v === '2' || v === '3') return v; } catch (e) {}
+    return memLesson || '3';
+  }
+  function setLesson(id) { memLesson = id; try { window.localStorage.setItem(LKEY, id); } catch (e) {} }
+  function key() { return KEYS[lessonId()]; }
   function load() {
-    try {
-      var raw = window.localStorage.getItem(KEY);
-      var obj = raw ? JSON.parse(raw) : {};
-      return Object.assign({}, DEFAULT, obj);
-    } catch (e) { return Object.assign({}, DEFAULT, mem || {}); }
+    try { var raw = window.localStorage.getItem(key()); var obj = raw ? JSON.parse(raw) : {}; return Object.assign({}, DEFAULT, obj); }
+    catch (e) { return Object.assign({}, DEFAULT, mem[lessonId()] || {}); }
   }
-  function save(p) {
-    mem = p;
-    try { window.localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
-  }
+  function save(p) { mem[lessonId()] = p; try { window.localStorage.setItem(key(), JSON.stringify(p)); } catch (e) {} }
   window.OP = {
-    load: load,
-    /* 記錄該關最高得分 */
-    setScore: function (n, score) {
-      var p = load();
-      p['s' + n] = Math.max(p['s' + n], score);
-      save(p);
-    },
-    /* 標記該關完成 */
-    complete: function (n, score) {
-      var p = load();
-      if (typeof score === 'number') p['s' + n] = Math.max(p['s' + n], score);
-      p['d' + n] = true;
-      save(p);
-    },
+    lessonId: lessonId, setLesson: setLesson, load: load,
+    setScore: function (n, score) { var p = load(); p['s' + n] = Math.max(p['s' + n], score); save(p); },
+    complete: function (n, score) { var p = load(); if (typeof score === 'number') p['s' + n] = Math.max(p['s' + n], score); p['d' + n] = true; save(p); },
     total: function () { var p = load(); return p.s1 + p.s2 + p.s3; },
     reset: function () { save(Object.assign({}, DEFAULT)); }
   };
 })();
-
+</script>
+<script>
+window.LESSONS = {"2":{"id":"2","short":"翰林國語第二課《大風吹》","book":"翰林國語第一冊・第二課《大風吹》","quote":"第二課《大風吹》","title":"第二課：大風吹","heading":"二、大風吹","voiceName":"第二課大風吹","voice":"博派小戰士，準備好迎接第二課大風吹的聽寫任務了嗎？","speak":"第二課，大風吹。大風吹，大風吹，我們來玩大風吹。大風吹，大風吹，大風吹。我們不停的跑，大風不停的吹。","intro":"「博派小戰士！大風吹來了，只要通過認字、拼注音與聽寫決戰，就能收集 24 顆能量塊！」","stage3desc":"聽語音在手寫板寫出國字，完成特訓！","writeZhuyin":false,"quizNote":"","verse":["大風吹 大風吹","我們來玩大風吹","大風吹 大風吹 大風吹","我們不停的跑","大風不停的吹"],"chars":{"大":{"stack":["ㄉ","ㄚ"],"tone":"ˋ"},"風":{"stack":["ㄈ","ㄥ"],"tone":""},"吹":{"stack":["ㄔ","ㄨ","ㄟ"],"tone":""},"不":{"stack":["ㄅ","ㄨ"],"tone":"ˋ"},"停":{"stack":["ㄊ","ㄧ","ㄥ"],"tone":"ˊ"},"跑":{"stack":["ㄆ","ㄠ"],"tone":"ˇ"},"我":{"stack":["ㄨ","ㄛ"],"tone":"ˇ"},"們":{"stack":["ㄇ","ㄣ"],"tone":"˙"},"玩":{"stack":["ㄨ","ㄢ"],"tone":"ˊ"},"一":{"stack":["ㄧ"],"tone":"ˋ"},"起":{"stack":["ㄑ","ㄧ"],"tone":"ˇ"},"來":{"stack":["ㄌ","ㄞ"],"tone":"ˊ"},"的":{"stack":["ㄉ","ㄜ"],"tone":"˙"}},"words":["大風","吹","不停","跑","我們","玩","一起來","的"],"q1":[{"word":"大風","clue":"課文：「大風吹，大風吹」的大風","options":["大風","不停","我們","一起來"]},{"word":"吹","clue":"課文：「大風不停的吹」的吹","options":["跑","吹","玩","的"]},{"word":"不停","clue":"課文：「我們不停的跑」的不停","options":["大風","我們","不停","一起來"]},{"word":"跑","clue":"課文：「我們不停的跑」的跑","options":["玩","吹","的","跑"]},{"word":"我們","clue":"課文：「我們來玩大風吹」的我們","options":["我們","大風","不停","一起來"]},{"word":"玩","clue":"課文：「我們來玩大風吹」的玩","options":["吹","玩","跑","的"]},{"word":"一起來","clue":"邀請好朋友加入遊戲的「一起來」","options":["大風","不停","一起來","我們"]},{"word":"的","clue":"課文：「我們不停的跑」的輕聲「的」","options":["的","吹","玩","跑"]}],"extras":null},"3":{"id":"3","short":"翰林國語第三課《火車過山洞》","book":"翰林國語第一冊・第三課《火車過山洞》","quote":"第三課《火車過山洞》","title":"第三課：火車過山洞","heading":"三、火車過山洞","voiceName":"第三課火車過山洞","voice":"博派小戰士，準備好迎接第三課火車過山洞的聽寫小考了嗎？","speak":"第三課，火車過山洞。來來來，一起玩。你一個，我一個。一個又一個，做出小火車。一個又一個，堆出大山洞。嗚，嗚，嗚。火車過山洞，開開心心一起玩。","intro":"「博派小戰士！火車要過山洞了，只要通過認字、拼注音與聽寫決戰，就能收集 21 顆能量塊！」","stage3desc":"聽語音在手寫板寫出國字與注音，完成小考特訓！","writeZhuyin":true,"quizNote":"聽寫小考：每個詞語都要寫「國字＋注音」","verse":["來來來，一起玩，","你一個，我一個，","一個又一個，做出小火車，","一個又一個，堆出大山洞。","ㄨㄨㄨ——","火車過山洞，開開心心一起玩。"],"chars":{"火":{"stack":["ㄏ","ㄨ","ㄛ"],"tone":"ˇ"},"車":{"stack":["ㄔ","ㄜ"],"tone":""},"過":{"stack":["ㄍ","ㄨ","ㄛ"],"tone":"ˋ"},"山":{"stack":["ㄕ","ㄢ"],"tone":""},"洞":{"stack":["ㄉ","ㄨ","ㄥ"],"tone":"ˋ"},"你":{"stack":["ㄋ","ㄧ"],"tone":"ˇ"},"我":{"stack":["ㄨ","ㄛ"],"tone":"ˇ"},"一":{"stack":["ㄧ"],"tone":"ˋ"},"個":{"stack":["ㄍ","ㄜ"],"tone":"˙","orig":"ˋ"},"又":{"stack":["ㄧ","ㄡ"],"tone":"ˋ"},"做":{"stack":["ㄗ","ㄨ","ㄛ"],"tone":"ˋ"},"出":{"stack":["ㄔ","ㄨ"],"tone":""},"小":{"stack":["ㄒ","ㄧ","ㄠ"],"tone":"ˇ"},"大":{"stack":["ㄉ","ㄚ"],"tone":"ˋ"},"堆":{"stack":["ㄉ","ㄨ","ㄟ"],"tone":""},"開":{"stack":["ㄎ","ㄞ"],"tone":""},"心":{"stack":["ㄒ","ㄧ","ㄣ"],"tone":""},"來":{"stack":["ㄌ","ㄞ"],"tone":"ˊ"},"起":{"stack":["ㄑ","ㄧ"],"tone":"ˇ"},"玩":{"stack":["ㄨ","ㄢ"],"tone":"ˊ"},"高":{"stack":["ㄍ","ㄠ"],"tone":""},"興":{"stack":["ㄒ","ㄧ","ㄥ"],"tone":"ˋ"},"快":{"stack":["ㄎ","ㄨ","ㄞ"],"tone":"ˋ"},"樂":{"stack":["ㄌ","ㄜ"],"tone":"ˋ"},"安":{"stack":["ㄢ"],"tone":""},"靜":{"stack":["ㄐ","ㄧ","ㄥ"],"tone":"ˋ"},"急":{"stack":["ㄐ","ㄧ"],"tone":"ˊ"},"忙":{"stack":["ㄇ","ㄤ"],"tone":"ˊ"},"同":{"stack":["ㄊ","ㄨ","ㄥ"],"tone":"ˊ"},"學":{"stack":["ㄒ","ㄩ","ㄝ"],"tone":"ˊ"},"寫":{"stack":["ㄒ","ㄧ","ㄝ"],"tone":"ˇ"},"作":{"stack":["ㄗ","ㄨ","ㄛ"],"tone":"ˋ"},"業":{"stack":["ㄧ","ㄝ"],"tone":"ˋ"},"班":{"stack":["ㄅ","ㄢ"],"tone":""},"長":{"stack":["ㄓ","ㄤ"],"tone":"ˇ"},"進":{"stack":["ㄐ","ㄧ","ㄣ"],"tone":"ˋ"},"教":{"stack":["ㄐ","ㄧ","ㄠ"],"tone":""},"室":{"stack":["ㄕ"],"tone":"ˋ"},"枝":{"stack":["ㄓ"],"tone":""},"鉛":{"stack":["ㄑ","ㄧ","ㄢ"],"tone":""},"筆":{"stack":["ㄅ","ㄧ"],"tone":"ˇ"},"具":{"stack":["ㄐ","ㄩ"],"tone":"ˋ"},"的":{"stack":["ㄉ","ㄜ"],"tone":"˙"},"們":{"stack":["ㄇ","ㄣ"],"tone":"˙"}},"words":["火車","過","山洞","又一個","做出","堆出","開開心心"],"q1":[{"word":"火車","clue":"課文：「做出小火車」的火車","options":["山洞","火車","做出","堆出"]},{"word":"過","clue":"課文：「火車過山洞」的過","options":["個","洞","過","做"]},{"word":"山洞","clue":"課文：「堆出大山洞」的山洞","options":["火車","堆出","做出","山洞"]},{"word":"又一個","clue":"課文：「一個又一個」的又一個","options":["你一個","又一個","我一個","一起玩"]},{"word":"做出","clue":"課文：「做出小火車」的做出","options":["堆出","火車","山洞","做出"]},{"word":"堆出","clue":"課文：「堆出大山洞」的堆出","options":["山洞","堆出","做出","火車"]},{"word":"開開心心","clue":"課文：「開開心心一起玩」的開開心心","options":["高高興興","快快樂樂","安安靜靜","開開心心"]}],"extras":{"all":"火車過山洞個又做出小堆開心","write":{"心":4,"又":2,"火":4,"出":5,"車":7,"小":3,"山":3,"堆":11,"洞":9,"開":12,"個":10},"words":[["高興","高高興興"],["快樂","快快樂樂"],["開心","開開心心"]],"wordsNote":"把字疊起來，感覺更明顯。","count":[["一個","一個又一個"],["一枝","一枝又一枝"]],"countEx":["一枝又一枝的鉛筆","一個又一個的玩具"],"countNote":"加了「又」，讓人覺得數量變多了。","sentences":[["我們","開開心心","一起玩"],["同學","安安靜靜","寫作業"],["班長","急急忙忙","進教室"]],"sentenceNote":"用疊起來的語詞，說一說他們在做什麼？"}}};
+window.LS = window.LESSONS[OP.lessonId()];
+/* 取得某詞第 i 個字的注音（「一」依後一字自動變調：後面是四聲→ㄧˊ，其餘→ㄧˋ） */
+window.zyAt = function (str, i) {
+  var ch = str.charAt(i), base = LS.chars[ch];
+  if (ch === '一' && base) {
+    var nx = LS.chars[str.charAt(i + 1)];
+    if (nx) { var nt = nx.tone === '˙' ? (nx.orig || 'ˋ') : nx.tone; return { stack: ['ㄧ'], tone: nt === 'ˋ' ? 'ˊ' : 'ˋ' }; }
+  }
+  return base;
+};
+window.zyText = function (word) {
+  return word.split('').map(function (c, i) { var z = zyAt(word, i); if (!z) return c; return (z.tone === '˙' ? '˙' : '') + z.stack.join('') + (z.tone && z.tone !== '˙' ? z.tone : ''); }).join(' ');
+};
+document.addEventListener('DOMContentLoaded', function () {
+  document.title = document.title.replace('翰林國語第二課《大風吹》', LS.short);
+  document.querySelectorAll('[data-lesson-label]').forEach(function (el) { el.textContent = LS[el.getAttribute('data-lesson-label')]; });
+});
 </script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -236,7 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="flex flex-col">
             <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">柯博文國語聽寫基地</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">翰林國語第一冊・第二課《大風吹》</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant" data-lesson-label="book">翰林國語第一冊・第二課《大風吹》</span>
           </div>
         </div>
 
@@ -249,7 +257,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- COMPONENT: button-icon -->
-          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-toggle-voice" aria-label="播放柯博文任務語音" onclick="speakText(&#39;博派小戰士，準備好迎接第二課大風吹的聽寫任務了嗎？&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-primary border-2 border-light-outline-variant hover:bg-light-surface-container active:translate-y-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-energon-gold">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-toggle-voice" aria-label="播放柯博文任務語音" onclick="speakText(LS.voice)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-primary border-2 border-light-outline-variant hover:bg-light-surface-container active:translate-y-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-energon-gold">
             <span class="material-symbols-outlined">volume_up</span>
           </button>
         </div>
@@ -278,14 +286,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-component-id="badge-status-gold" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-energon-gold-soft text-light-tertiary">
                   <span data-design-text-token="label-sm" class="font-label text-label-sm">今日出動任務</span>
                 </span>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">共 3 道關卡・8 個核心生詞</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container" id="hero-badge">共 3 道關卡・8 個核心生詞</span>
               </div>
 
               <!-- COMPONENT: typography-display -->
-              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">第二課：大風吹</h1>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance" id="hero-title">第二課：大風吹</h1>
 
               <div class="rounded-lg bg-light-primary-container/90 border border-light-on-primary-container/40 p-gutter-md">
-                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary text-pretty">「博派小戰士！大風吹來了，只要通過認字、拼注音與聽寫決戰，就能收集 24 顆能量塊！」</p>
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary text-pretty" id="hero-intro">「博派小戰士！大風吹來了，只要通過認字、拼注音與聽寫決戰，就能收集 24 顆能量塊！」</p>
               </div>
 
               <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -305,7 +313,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
-        <!-- 3-Stage Quest Route -->
+        <!-- Lesson Switcher -->
+      <section id="lesson-switcher" aria-label="選擇課文" class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-label text-label-lg text-light-on-surface-variant">選擇課文</span>
+        <button type="button" data-lesson="2" onclick="switchLesson('2')" class="lesson-pill"></button>
+        <button type="button" data-lesson="3" onclick="switchLesson('3')" class="lesson-pill"></button>
+      </section>
+
+      <!-- 3-Stage Quest Route -->
         <section aria-label="三大闖關路線" class="flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">聽寫闖關路線圖</h2>
@@ -381,7 +396,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 <header class="flex flex-col gap-gutter-xs">
                   <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">手寫聽寫決戰</h3>
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">聽語音在手寫板寫出國字，完成特訓！</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance" id="stage3-desc">聽語音在手寫板寫出國字，完成特訓！</p>
                 </header>
               </div>
 
@@ -403,62 +418,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
               <div class="flex flex-col">
                 <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">本課課文</h2>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">二、大風吹</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant" id="lesson-heading">二、大風吹</span>
               </div>
               <button type="button" onclick="speakLesson()" aria-label="朗讀課文" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container text-light-primary hover:bg-light-surface-container-high transition-colors duration-state-change">
                 <span class="material-symbols-outlined">volume_up</span>
               </button>
             </header>
 
-            <div class="flex flex-col gap-gutter-md bg-light-surface-container-low rounded-lg p-gutter-md">
-              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs">
-                <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-                <span class="inline-block w-gutter-sm" aria-hidden="true"></span>
-                <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-              </p>
-              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs">
-                <span class="zhuyin-char"><span>我</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄨ</span><span>ㄛ</span></span><span class="tone text-light-secondary">ˇ</span></span></span>
-                <span class="zhuyin-char"><span>們</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span><span>ㄇ</span><span>ㄣ</span></span></span></span>
-                <span class="zhuyin-char"><span>來</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄌ</span><span>ㄞ</span></span><span class="tone text-light-secondary">ˊ</span></span></span>
-                <span class="zhuyin-char"><span>玩</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄨ</span><span>ㄢ</span></span><span class="tone text-light-secondary">ˊ</span></span></span>
-                <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-              </p>
-              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs">
-                <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-                <span class="inline-block w-gutter-sm" aria-hidden="true"></span>
-                <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-                <span class="inline-block w-gutter-sm" aria-hidden="true"></span>
-                <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-              </p>
-              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs">
-                <span class="zhuyin-char"><span>我</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄨ</span><span>ㄛ</span></span><span class="tone text-light-secondary">ˇ</span></span></span>
-                <span class="zhuyin-char"><span>們</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span><span>ㄇ</span><span>ㄣ</span></span></span></span>
-                <span class="zhuyin-char"><span>不</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄅ</span><span>ㄨ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>停</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄊ</span><span>ㄧ</span><span>ㄥ</span></span><span class="tone text-light-secondary">ˊ</span></span></span>
-                <span class="zhuyin-char"><span>的</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span><span>ㄉ</span><span>ㄜ</span></span></span></span>
-                <span class="zhuyin-char"><span>跑</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄆ</span><span>ㄠ</span></span><span class="tone text-light-secondary">ˇ</span></span></span>
-              </p>
-              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs">
-                <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                <span class="zhuyin-char"><span>不</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄅ</span><span>ㄨ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                <span class="zhuyin-char"><span>停</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄊ</span><span>ㄧ</span><span>ㄥ</span></span><span class="tone text-light-secondary">ˊ</span></span></span>
-                <span class="zhuyin-char"><span>的</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span><span>ㄉ</span><span>ㄜ</span></span></span></span>
-                <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-              </p>
-            </div>
+            <div id="lesson-text" class="flex flex-col gap-gutter-md bg-light-surface-container-low rounded-lg p-gutter-md"></div>
           </article>
 
           <!-- 8 Dictation Words Grid -->
@@ -466,113 +433,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
               <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">聽寫裝備庫（點擊可聽發音）</h2>
               <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-energon-gold-soft text-light-tertiary border border-energon-gold">
-                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums">8</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums" id="word-count">8</span>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm">個必考詞彙</span>
               </span>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md items-stretch">
-              <!-- Word 1: 大風 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;大風&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">01</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>大</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄉ</span><span>ㄚ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                  <span class="zhuyin-char"><span>風</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄈ</span><span>ㄥ</span></span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-
-              <!-- Word 2: 吹 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;吹&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">02</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>吹</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄔ</span><span>ㄨ</span><span>ㄟ</span></span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-
-              <!-- Word 3: 不停 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;不停&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">03</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>不</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄅ</span><span>ㄨ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                  <span class="zhuyin-char"><span>停</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄊ</span><span>ㄧ</span><span>ㄥ</span></span><span class="tone text-light-secondary">ˊ</span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-
-              <!-- Word 4: 跑 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;跑&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">04</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>跑</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄆ</span><span>ㄠ</span></span><span class="tone text-light-secondary">ˇ</span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-
-              <!-- Word 5: 我們 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;我們&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">05</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>我</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄨ</span><span>ㄛ</span></span><span class="tone text-light-secondary">ˇ</span></span></span>
-                  <span class="zhuyin-char"><span>們</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span><span>ㄇ</span><span>ㄣ</span></span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-
-              <!-- Word 6: 玩 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;玩&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">06</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>玩</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄨ</span><span>ㄢ</span></span><span class="tone text-light-secondary">ˊ</span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-
-              <!-- Word 7: 一起來 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;一起來&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">07</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>一</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄧ</span></span><span class="tone text-light-secondary">ˋ</span></span></span>
-                  <span class="zhuyin-char"><span>起</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄑ</span><span>ㄧ</span></span><span class="tone text-light-secondary">ˇ</span></span></span>
-                  <span class="zhuyin-char"><span>來</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span>ㄌ</span><span>ㄞ</span></span><span class="tone text-light-secondary">ˊ</span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-
-              <!-- Word 8: 的 -->
-              <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" onclick="practiceWord(this, &#39;的&#39;)" class="h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">
-                <div class="w-full flex items-center justify-between">
-                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">08</span>
-                  <span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span>
-                </div>
-                <div data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">
-                  <span class="zhuyin-char"><span>的</span><span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span><span>ㄉ</span><span>ㄜ</span></span></span></span>
-                </div>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span>
-              </div>
-            </div>
+            <div id="word-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md items-stretch"></div>
           </div>
         </section>
 
@@ -599,8 +465,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function speakLesson() {
-      speakText('第二課，大風吹。大風吹，大風吹，我們來玩大風吹。大風吹，大風吹，大風吹。我們不停的跑，大風不停的吹。');
-      showToast('正在朗讀第二課課文《大風吹》');
+      speakText(LS.speak);
+      showToast('正在朗讀' + LS.quote);
     }
 
     function practiceWord(el, word) {
@@ -640,7 +506,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function refreshProgress() {
       const p = OP.load();
       const energon = document.getElementById('energon-count');
-      if (energon) energon.textContent = OP.total() + ' / 24';
+      if (energon) energon.textContent = OP.total() + ' / ' + (LS.words.length * 3);
 
       const cards = document.querySelectorAll('section[aria-label="三大闖關路線"] article');
       const first = cards[0];
@@ -657,7 +523,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const badge = card.querySelector('[role="status"]');
         const btn = card.querySelector('footer button');
         const btnLabel = btn.querySelector('span:last-child');
-        counter.textContent = p['s' + n] + ' / 8';
+        counter.textContent = p['s' + n] + ' / ' + LS.words.length;
 
         if (unlocked && n > 1) {
           card.className = first.className;
@@ -674,8 +540,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       });
 
-      const heroLabel = document.querySelector('#button-hero span:last-child');
+      const heroLabel = document.querySelector('[data-component-id="button-hero"] span:last-child');
       if (heroLabel) heroLabel.textContent = p.d3 ? '查看勝利頒獎' : (p.d1 || p.d2 ? '繼續闖關' : '出發闖關');
+    }
+
+    /* ===== 依目前課文產生畫面 ===== */
+    function zyCol(z) {
+      const st = z.stack.map(s => '<span>' + s + '</span>').join('');
+      if (z.tone === '˙') return '<span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span>' + st + '</span></span>';
+      return '<span class="bopomofo-col text-light-primary"><span class="bopomofo-stack">' + st + '</span>' + (z.tone ? '<span class="tone text-light-secondary">' + z.tone + '</span>' : '') + '</span>';
+    }
+    function charHtml(str, i) {
+      const z = zyAt(str, i);
+      return z ? '<span class="zhuyin-char"><span>' + str[i] + '</span>' + zyCol(z) + '</span>' : '<span>' + str[i] + '</span>';
+    }
+    function wordHtml(w) { return w.split('').map((_, i) => charHtml(w, i)).join(''); }
+
+    function switchLesson(id) {
+      if (id === OP.lessonId()) return;
+      OP.setLesson(id);
+      window.location.reload();
+    }
+
+    function renderLesson() {
+      const N = LS.words.length;
+      document.querySelectorAll('.lesson-pill').forEach(btn => {
+        const id = btn.getAttribute('data-lesson');
+        btn.textContent = LESSONS[id].voiceName.replace('第', '第').replace(/^(第.課)/, '$1 ');
+        const on = id === LS.id;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.className = 'lesson-pill min-h-[44px] px-gutter-lg py-gutter-xs rounded-full border-2 font-label text-label-lg transition-colors duration-state-change cursor-pointer ' +
+          (on ? 'bg-light-primary text-light-on-primary border-light-primary' : 'bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:border-light-primary');
+      });
+      document.getElementById('hero-badge').textContent = '共 3 道關卡・' + N + ' 個核心生詞';
+      document.getElementById('hero-title').textContent = LS.title;
+      document.getElementById('hero-intro').textContent = LS.intro;
+      document.getElementById('stage3-desc').textContent = LS.stage3desc;
+      document.getElementById('lesson-heading').textContent = LS.heading;
+      document.getElementById('word-count').textContent = N;
+
+      const box = document.getElementById('lesson-text'); box.innerHTML = '';
+      LS.verse.forEach(line => {
+        const p = document.createElement('p');
+        p.className = 'font-title text-title-lg text-light-on-surface flex flex-wrap items-center gap-x-gutter-sm gap-y-gutter-xs';
+        p.innerHTML = line.split('').map((ch, i) => ch === ' ' ? '<span class="inline-block w-gutter-sm" aria-hidden="true"></span>' : (LS.chars[ch] ? charHtml(line, i) : '<span>' + ch + '</span>')).join('');
+        box.appendChild(p);
+      });
+
+      const grid = document.getElementById('word-grid');
+      const sec = document.querySelector('section[aria-label="課文與聽寫範圍預習"]');
+      let note = document.getElementById('quiz-note');
+      if (!note) { note = document.createElement('p'); note.id = 'quiz-note'; note.className = 'font-label text-label-lg text-light-tertiary bg-energon-gold-soft border border-energon-gold rounded-lg px-gutter-md py-gutter-xs'; grid.parentNode.insertBefore(note, grid); }
+      note.textContent = LS.quizNote; note.style.display = LS.quizNote ? '' : 'none';
+      grid.innerHTML = LS.words.map((w, i) =>
+        '<div role="button" tabindex="0" onclick="practiceWord(this, \'' + w + '\')" class="' + (w.length >= 4 ? 'col-span-2 sm:col-span-2 ' : '') + 'h-full rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col items-center justify-between gap-gutter-md hover:border-light-primary active:translate-y-0.5 transition-colors duration-state-change cursor-pointer text-center">' +
+          '<div class="w-full flex items-center justify-between"><span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">' + String(i + 1).padStart(2, '0') + '</span><span class="material-symbols-outlined text-light-primary text-body-lg">volume_up</span></div>' +
+          '<div class="font-headline text-headline-md text-light-on-surface flex items-center justify-center gap-gutter-xs py-gutter-xs">' + wordHtml(w) + '</div>' +
+          '<span class="font-label text-label-sm text-light-on-surface-variant">點擊聽發音</span></div>').join('');
+
+      /* 語文百寶箱（第三課） */
+      const old = document.getElementById('extras'); if (old) old.remove();
+      const ex = LS.extras;
+      if (ex) {
+        const card = 'rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md';
+        const h = t => '<h2 class="font-title text-title-lg text-light-on-surface">' + t + '</h2>';
+        const small = t => '<p class="font-label text-label-sm text-light-on-surface-variant">' + t + '</p>';
+        const row = html => '<div class="font-title text-title-lg text-light-on-surface flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-sm">' + html + '</div>';
+        const arrow = '<span class="material-symbols-outlined text-light-secondary" aria-hidden="true">arrow_forward</span>';
+        const chips = ex.all.split('').map(c => {
+          const n = ex.write[c];
+          return '<div class="flex flex-col items-center gap-1 rounded-lg bg-light-surface-container-low px-gutter-sm py-gutter-xs">' + '<div class="font-headline text-headline-md text-light-on-surface flex">' + charHtml(c, 0) + '</div>' +
+                 '<span class="font-label text-label-sm text-light-on-surface-variant">' + (n ? n + ' 畫' : '認字') + '</span></div>';
+        }).join('');
+        const html =
+          '<article class="' + card + '">' + h('本課生字（' + ex.all.length + ' 個）') + small('有標「畫數」的是「我會寫字」要練習寫的字；標「認字」的只要會認。') +
+            '<div class="flex flex-wrap gap-gutter-sm">' + chips + '</div></article>' +
+          '<article class="' + card + '">' + h('認識語詞') + small(ex.wordsNote) +
+            ex.words.map(p => row(wordHtml(p[0]) + arrow + wordHtml(p[1]))).join('') +
+            small(ex.countNote) + ex.count.map(p => row(wordHtml(p[0]) + arrow + wordHtml(p[1]))).join('') +
+            ex.countEx.map(s => row(wordHtml(s))).join('') + '</article>' +
+          '<article class="' + card + '">' + h('我會造句') + small(ex.sentenceNote) +
+            ex.sentences.map(s => row(s.map(wordHtml).join('<span class="inline-block w-gutter-sm"></span>') + '<span>。</span>')).join('') + '</article>';
+        const wrap = document.createElement('div'); wrap.id = 'extras'; wrap.className = 'lg:col-span-12 grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start';
+        wrap.innerHTML = html; sec.appendChild(wrap);
+      }
     }
 
     let toastTimer = null;
@@ -690,6 +638,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }, 2400);
     }
   
+    renderLesson();
     refreshProgress();
   </script>
 
