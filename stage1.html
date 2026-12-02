@@ -185,18 +185,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       margin-bottom: 1px;
     }
   </style>
+<script src="lessons.js"></script>
 <script>
 (function () {
   var LKEY = 'optimus_lesson_v1';
-  var KEYS = { '2': 'optimus_progress_v1', '3': 'optimus_progress_L3' };
+  var LEGACY = { '2': 'optimus_progress_v1', '3': 'optimus_progress_L3' };
   var DEFAULT = { s1: 0, s2: 0, s3: 0, d1: false, d2: false, d3: false };
   var memLesson = null, mem = {};
   function lessonId() {
-    try { var v = window.localStorage.getItem(LKEY); if (v === '2' || v === '3') return v; } catch (e) {}
-    return memLesson || '3';
+    try { var v = window.localStorage.getItem(LKEY); if (v && window.LESSONS[v]) return v; } catch (e) {}
+    if (memLesson) return memLesson;
+    var withWords = window.LESSON_ORDER.filter(function (k) { return window.LESSONS[k].words.length > 0; });
+    return (withWords.length ? withWords : window.LESSON_ORDER).slice(-1)[0];
   }
   function setLesson(id) { memLesson = id; try { window.localStorage.setItem(LKEY, id); } catch (e) {} }
-  function key() { return KEYS[lessonId()]; }
+  function key() { var id = lessonId(); return LEGACY[id] || ('optimus_progress_L' + id); }
   function load() {
     try { var raw = window.localStorage.getItem(key()); var obj = raw ? JSON.parse(raw) : {}; return Object.assign({}, DEFAULT, obj); }
     catch (e) { return Object.assign({}, DEFAULT, mem[lessonId()] || {}); }
@@ -212,11 +215,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 })();
 </script>
 <script>
-window.LESSONS = {"2":{"id":"2","short":"翰林國語第二課《大風吹》","book":"翰林國語第一冊・第二課《大風吹》","quote":"第二課《大風吹》","title":"第二課：大風吹","heading":"二、大風吹","voiceName":"第二課大風吹","voice":"博派小戰士，準備好迎接第二課大風吹的聽寫任務了嗎？","speak":"第二課，大風吹。大風吹，大風吹，我們來玩大風吹。大風吹，大風吹，大風吹。我們不停的跑，大風不停的吹。","intro":"「博派小戰士！大風吹來了，只要通過認字、拼注音與聽寫決戰，就能收集 24 顆能量塊！」","stage3desc":"聽語音在手寫板寫出國字，完成特訓！","writeZhuyin":false,"quizNote":"","verse":["大風吹 大風吹","我們來玩大風吹","大風吹 大風吹 大風吹","我們不停的跑","大風不停的吹"],"chars":{"大":{"stack":["ㄉ","ㄚ"],"tone":"ˋ"},"風":{"stack":["ㄈ","ㄥ"],"tone":""},"吹":{"stack":["ㄔ","ㄨ","ㄟ"],"tone":""},"不":{"stack":["ㄅ","ㄨ"],"tone":"ˋ"},"停":{"stack":["ㄊ","ㄧ","ㄥ"],"tone":"ˊ"},"跑":{"stack":["ㄆ","ㄠ"],"tone":"ˇ"},"我":{"stack":["ㄨ","ㄛ"],"tone":"ˇ"},"們":{"stack":["ㄇ","ㄣ"],"tone":"˙"},"玩":{"stack":["ㄨ","ㄢ"],"tone":"ˊ"},"一":{"stack":["ㄧ"],"tone":"ˋ"},"起":{"stack":["ㄑ","ㄧ"],"tone":"ˇ"},"來":{"stack":["ㄌ","ㄞ"],"tone":"ˊ"},"的":{"stack":["ㄉ","ㄜ"],"tone":"˙"}},"words":["大風","吹","不停","跑","我們","玩","一起來","的"],"q1":[{"word":"大風","clue":"課文：「大風吹，大風吹」的大風","options":["大風","不停","我們","一起來"]},{"word":"吹","clue":"課文：「大風不停的吹」的吹","options":["跑","吹","玩","的"]},{"word":"不停","clue":"課文：「我們不停的跑」的不停","options":["大風","我們","不停","一起來"]},{"word":"跑","clue":"課文：「我們不停的跑」的跑","options":["玩","吹","的","跑"]},{"word":"我們","clue":"課文：「我們來玩大風吹」的我們","options":["我們","大風","不停","一起來"]},{"word":"玩","clue":"課文：「我們來玩大風吹」的玩","options":["吹","玩","跑","的"]},{"word":"一起來","clue":"邀請好朋友加入遊戲的「一起來」","options":["大風","不停","一起來","我們"]},{"word":"的","clue":"課文：「我們不停的跑」的輕聲「的」","options":["的","吹","玩","跑"]}],"extras":null},"3":{"id":"3","short":"翰林國語第三課《火車過山洞》","book":"翰林國語第一冊・第三課《火車過山洞》","quote":"第三課《火車過山洞》","title":"第三課：火車過山洞","heading":"三、火車過山洞","voiceName":"第三課火車過山洞","voice":"博派小戰士，準備好迎接第三課火車過山洞的聽寫小考了嗎？","speak":"第三課，火車過山洞。來來來，一起玩。你一個，我一個。一個又一個，做出小火車。一個又一個，堆出大山洞。嗚，嗚，嗚。火車過山洞，開開心心一起玩。","intro":"「博派小戰士！火車要過山洞了，只要通過認字、拼注音與聽寫決戰，就能收集 21 顆能量塊！」","stage3desc":"聽語音在手寫板寫出國字與注音，完成小考特訓！","writeZhuyin":true,"quizNote":"聽寫小考：每個詞語都要寫「國字＋注音」","verse":["來來來，一起玩，","你一個，我一個，","一個又一個，做出小火車，","一個又一個，堆出大山洞。","ㄨㄨㄨ——","火車過山洞，開開心心一起玩。"],"chars":{"火":{"stack":["ㄏ","ㄨ","ㄛ"],"tone":"ˇ"},"車":{"stack":["ㄔ","ㄜ"],"tone":""},"過":{"stack":["ㄍ","ㄨ","ㄛ"],"tone":"ˋ"},"山":{"stack":["ㄕ","ㄢ"],"tone":""},"洞":{"stack":["ㄉ","ㄨ","ㄥ"],"tone":"ˋ"},"你":{"stack":["ㄋ","ㄧ"],"tone":"ˇ"},"我":{"stack":["ㄨ","ㄛ"],"tone":"ˇ"},"一":{"stack":["ㄧ"],"tone":"ˋ"},"個":{"stack":["ㄍ","ㄜ"],"tone":"˙","orig":"ˋ"},"又":{"stack":["ㄧ","ㄡ"],"tone":"ˋ"},"做":{"stack":["ㄗ","ㄨ","ㄛ"],"tone":"ˋ"},"出":{"stack":["ㄔ","ㄨ"],"tone":""},"小":{"stack":["ㄒ","ㄧ","ㄠ"],"tone":"ˇ"},"大":{"stack":["ㄉ","ㄚ"],"tone":"ˋ"},"堆":{"stack":["ㄉ","ㄨ","ㄟ"],"tone":""},"開":{"stack":["ㄎ","ㄞ"],"tone":""},"心":{"stack":["ㄒ","ㄧ","ㄣ"],"tone":""},"來":{"stack":["ㄌ","ㄞ"],"tone":"ˊ"},"起":{"stack":["ㄑ","ㄧ"],"tone":"ˇ"},"玩":{"stack":["ㄨ","ㄢ"],"tone":"ˊ"},"高":{"stack":["ㄍ","ㄠ"],"tone":""},"興":{"stack":["ㄒ","ㄧ","ㄥ"],"tone":"ˋ"},"快":{"stack":["ㄎ","ㄨ","ㄞ"],"tone":"ˋ"},"樂":{"stack":["ㄌ","ㄜ"],"tone":"ˋ"},"安":{"stack":["ㄢ"],"tone":""},"靜":{"stack":["ㄐ","ㄧ","ㄥ"],"tone":"ˋ"},"急":{"stack":["ㄐ","ㄧ"],"tone":"ˊ"},"忙":{"stack":["ㄇ","ㄤ"],"tone":"ˊ"},"同":{"stack":["ㄊ","ㄨ","ㄥ"],"tone":"ˊ"},"學":{"stack":["ㄒ","ㄩ","ㄝ"],"tone":"ˊ"},"寫":{"stack":["ㄒ","ㄧ","ㄝ"],"tone":"ˇ"},"作":{"stack":["ㄗ","ㄨ","ㄛ"],"tone":"ˋ"},"業":{"stack":["ㄧ","ㄝ"],"tone":"ˋ"},"班":{"stack":["ㄅ","ㄢ"],"tone":""},"長":{"stack":["ㄓ","ㄤ"],"tone":"ˇ"},"進":{"stack":["ㄐ","ㄧ","ㄣ"],"tone":"ˋ"},"教":{"stack":["ㄐ","ㄧ","ㄠ"],"tone":""},"室":{"stack":["ㄕ"],"tone":"ˋ"},"枝":{"stack":["ㄓ"],"tone":""},"鉛":{"stack":["ㄑ","ㄧ","ㄢ"],"tone":""},"筆":{"stack":["ㄅ","ㄧ"],"tone":"ˇ"},"具":{"stack":["ㄐ","ㄩ"],"tone":"ˋ"},"的":{"stack":["ㄉ","ㄜ"],"tone":"˙"},"們":{"stack":["ㄇ","ㄣ"],"tone":"˙"}},"words":["火車","過","山洞","又一個","做出","堆出","開開心心"],"q1":[{"word":"火車","clue":"課文：「做出小火車」的火車","options":["山洞","火車","做出","堆出"]},{"word":"過","clue":"課文：「火車過山洞」的過","options":["個","洞","過","做"]},{"word":"山洞","clue":"課文：「堆出大山洞」的山洞","options":["火車","堆出","做出","山洞"]},{"word":"又一個","clue":"課文：「一個又一個」的又一個","options":["你一個","又一個","我一個","一起玩"]},{"word":"做出","clue":"課文：「做出小火車」的做出","options":["堆出","火車","山洞","做出"]},{"word":"堆出","clue":"課文：「堆出大山洞」的堆出","options":["山洞","堆出","做出","火車"]},{"word":"開開心心","clue":"課文：「開開心心一起玩」的開開心心","options":["高高興興","快快樂樂","安安靜靜","開開心心"]}],"extras":{"all":"火車過山洞個又做出小堆開心","write":{"心":4,"又":2,"火":4,"出":5,"車":7,"小":3,"山":3,"堆":11,"洞":9,"開":12,"個":10},"words":[["高興","高高興興"],["快樂","快快樂樂"],["開心","開開心心"]],"wordsNote":"把字疊起來，感覺更明顯。","count":[["一個","一個又一個"],["一枝","一枝又一枝"]],"countEx":["一枝又一枝的鉛筆","一個又一個的玩具"],"countNote":"加了「又」，讓人覺得數量變多了。","sentences":[["我們","開開心心","一起玩"],["同學","安安靜靜","寫作業"],["班長","急急忙忙","進教室"]],"sentenceNote":"用疊起來的語詞，說一說他們在做什麼？"}}};
 window.LS = window.LESSONS[OP.lessonId()];
 /* 取得某詞第 i 個字的注音（「一」依後一字自動變調：後面是四聲→ㄧˊ，其餘→ㄧˋ） */
 window.zyAt = function (str, i) {
   var ch = str.charAt(i), base = LS.chars[ch];
+  var ov = LS.zyOverride;
+  if (ov) { for (var k in ov) { var p = str.indexOf(k); while (p !== -1) { if (i >= p && i < p + k.length && ov[k][i - p]) return ov[k][i - p]; p = str.indexOf(k, p + 1); } } }
+  if (ch === '一' && base && (str.charAt(i + 1) === '二' || str.charAt(i - 1) === '二')) return { stack: base.stack, tone: '' };
   if (ch === '一' && base) {
     var nx = LS.chars[str.charAt(i + 1)];
     if (nx) { var nt = nx.tone === '˙' ? (nx.orig || 'ˋ') : nx.tone; return { stack: ['ㄧ'], tone: nt === 'ˋ' ? 'ˊ' : 'ˋ' }; }
