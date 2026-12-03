@@ -188,6 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .pad-box { touch-action: none; }
   </style>
 <script src="lessons.js"></script>
+<script src="judge.js"></script>
 <script>
 (function () {
   var LKEY = 'optimus_lesson_v1';
@@ -264,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <!-- Main Handwriting Dictation Area -->
     <main class="flex-1 px-page-margin py-gutter-lg">
-      <div class="max-w-4xl mx-auto flex flex-col gap-gutter-lg">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
 
         <!-- Progress & Trace Guide Toggle -->
         <section aria-label="聽寫進度" class="rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
@@ -318,9 +319,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">全部擦掉重寫</span>
               </button>
 
-              <button type="button" onclick="revealAnswer()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-primary border-2 border-light-primary hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change">
+              <button type="button" onclick="peekAnswer()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-primary border-2 border-light-primary hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change">
                 <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg">看正確國字</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">看正確國字（不得分）</span>
               </button>
             </div>
 
@@ -328,6 +329,30 @@ document.addEventListener('DOMContentLoaded', function () {
               <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
               <span data-design-text-token="label-lg" class="font-label text-label-lg">寫好了，對答案</span>
             </button>
+          </div>
+
+          <div id="fail-actions" class="hidden w-full flex flex-wrap items-center justify-end gap-gutter-sm">
+            <button type="button" id="btn-skip" onclick="skipQuestion()" class="hidden inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change">
+              <span class="font-label text-label-lg">我寫不出來，看答案（這題不得分）</span>
+            </button>
+            <button type="button" id="btn-parent" onclick="parentConfirm()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">supervisor_account</span>
+              <span class="font-label text-label-lg">家長確認：已寫對</span>
+            </button>
+          </div>
+
+          <div id="zy-check" class="hidden w-full flex flex-col items-center gap-gutter-sm rounded-xl bg-energon-gold-soft border-2 border-energon-gold p-gutter-md">
+            <p class="font-label text-label-lg text-light-tertiary text-center">對照上面的灰色注音，你的注音寫對了嗎？</p>
+            <div class="flex flex-wrap justify-center gap-gutter-md">
+              <button type="button" onclick="zyAnswer(true)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-primary border-2 border-light-primary hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-lg">全部寫對了</span>
+              </button>
+              <button type="button" onclick="zyAnswer(false)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change">
+                <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                <span class="font-label text-label-lg">有寫錯，我再練習</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -380,7 +405,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function toggleTraceGuide() {
       showTrace = !showTrace;
-      document.getElementById('trace-toggle-label').textContent = showTrace ? '描紅底字提示：開啟' : '描紅底字提示：關閉';
+      if (showTrace) assisted = true;
+      document.getElementById('trace-toggle-label').textContent = showTrace ? '描紅底字提示：開啟（本題不得分）' : '描紅底字提示：關閉';
       document.querySelectorAll('.trace-char').forEach(el => {
         if (showTrace || showAnswer) el.classList.remove('hidden');
         else el.classList.add('hidden');
@@ -394,6 +420,13 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('feedback-status').textContent = LS.writeZhuyin ? `正確寫法：「${WORDS[currentIndex]}」　注音：${zyText(WORDS[currentIndex])}` : `正確寫法已顯示：「${WORDS[currentIndex]}」`;
     }
 
+    /* 孩子自己按「看正確國字」：看了答案這題就不計分 */
+    function peekAnswer() {
+      if (!submitted) assisted = true;
+      revealAnswer();
+      if (!submitted) document.getElementById('feedback-status').textContent += '（看了答案，這題不得分，但可以先練習喔）';
+    }
+
     function renderZhuyinCol(word, idx) {
       const info = zyAt(word, idx);
       if (!info) return '';
@@ -405,12 +438,34 @@ document.addEventListener('DOMContentLoaded', function () {
       return `<span class="bopomofo-col text-light-primary"><span class="bopomofo-stack">${stackHtml}</span>${toneHtml}</span>`;
     }
 
-    function zhuyinPad(word, idx) {
-      return `<div class="pad-box relative w-14 h-36 sm:w-16 sm:h-44 rounded-xl bg-light-surface-container-low border-2 border-light-secondary overflow-hidden">
+    function zhuyinPad(word, idx, p) {
+      return `<div class="pad-box relative rounded-xl bg-light-surface-container-low border-2 border-light-secondary overflow-hidden" style="width:${Math.round(p * 0.46)}px;height:${p}px">
         <div class="pointer-events-none absolute inset-x-0 top-1 text-center font-label text-label-sm text-light-outline-variant select-none">注音</div>
         <div class="zy-answer hidden pointer-events-none absolute inset-0 flex items-center justify-center opacity-40">${renderZhuyinCol(word, idx)}</div>
-        <canvas id="zypad-${idx}" width="64" height="176" class="writing-canvas relative z-10 w-full h-full cursor-crosshair"></canvas>
+        <canvas id="zypad-${idx}" width="64" height="176" class="writing-canvas relative z-10 w-full h-full cursor-crosshair" style="display:block;width:100%;height:100%;touch-action:none"></canvas>
       </div>`;
+    }
+
+    /* 依螢幕寬度與字數，算出盡量大的田字格 */
+    function padSize(n) {
+      const row = document.getElementById('writing-pad-row');
+      const W = Math.max(280, row.parentElement.clientWidth - 40);
+      const gap = 28;
+      const unit = LS.writeZhuyin ? 1.46 : 1;
+      const extra = LS.writeZhuyin ? 12 : 0;
+      const p = ((W - (n - 1) * gap) / n - extra) / unit;
+      return Math.round(Math.max(150, Math.min(300, p)));
+    }
+
+    const NEXT_OFF = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container-highest text-light-on-surface-variant border-b-4 border-light-outline-variant cursor-not-allowed transition-colors duration-state-change';
+    const NEXT_ON = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-primary text-light-on-primary border-b-4 border-light-primary-container hover:bg-light-primary-container active:translate-y-0.5 transition-colors duration-state-change cursor-pointer';
+    const COLOR = { pass: '#2E7D32', near: '#F9A825', fail: '#C62828' };
+    let attempts = 0, assisted = false;
+
+    function setNext(on) {
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.disabled = !on;
+      nextBtn.className = on ? NEXT_ON : NEXT_OFF;
     }
 
     function initQuestion() {
@@ -418,10 +473,16 @@ document.addEventListener('DOMContentLoaded', function () {
       showAnswer = false;
       submitted = false;
       hasStroke = false;
+      attempts = 0;
+      assisted = showTrace;
+      document.getElementById('fail-actions').classList.add('hidden');
+      document.getElementById('btn-skip').classList.add('hidden');
+      document.getElementById('zy-check').classList.add('hidden');
+      document.getElementById('btn-submit-writing').classList.remove('hidden');
 
       document.getElementById('question-counter').textContent = `第 ${currentIndex + 1} 題 / 共 ${WORDS.length} 題`;
-      document.getElementById('commander-message').textContent = LS.writeZhuyin ? '「聽聽看柯博文唸的詞語，在左邊田字格寫出國字，再到右邊長方格寫出注音！」' : '「聽聽看柯博文唸的詞語，對照右側直式注音，在方格裡寫出國字！」';
-      document.getElementById('feedback-status').textContent = LS.writeZhuyin ? '請用手指或觸控筆寫出「國字」和「注音」' : '請用手指或觸控筆在田字格內書寫國字';
+      document.getElementById('commander-message').textContent = LS.writeZhuyin ? '「聽聽看柯博文唸的詞語，在左邊田字格寫出國字，再到右邊長方格寫出注音！寫得認真才能拿到能量塊喔！」' : '「聽聽看柯博文唸的詞語，對照右側直式注音，在方格裡寫出國字！」';
+      document.getElementById('feedback-status').textContent = LS.writeZhuyin ? '請用手指或觸控筆寫出「國字」和「注音」，字要寫大、寫清楚' : '請用手指或觸控筆在田字格內書寫國字';
 
       const segs = document.getElementById('progress-segments').children;
       for (let i = 0; i < segs.length; i++) {
@@ -432,25 +493,20 @@ document.addEventListener('DOMContentLoaded', function () {
             : 'h-3 rounded-full bg-light-surface-container-highest';
       }
 
-      const nextBtn = document.getElementById('btn-next');
-      nextBtn.disabled = true;
-      nextBtn.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container-highest text-light-on-surface-variant border-b-4 border-light-outline-variant cursor-not-allowed transition-colors duration-state-change';
+      setNext(false);
       document.getElementById('btn-next-label').textContent = currentIndex === WORDS.length - 1 ? '完成全部闖關' : '前往下一題';
 
+      const p = padSize(word.length);
       const padRow = document.getElementById('writing-pad-row');
-      const big = LS.writeZhuyin ? 'w-36 h-36 sm:w-44 sm:h-44' : 'w-44 h-44';
       padRow.innerHTML = word.split('').map((ch, idx) => `
         <div class="flex items-center gap-gutter-sm">
-          <div class="pad-box relative ${big} rounded-xl bg-light-surface-container-low border-2 border-light-primary overflow-hidden">
-            <!-- Crosshair grid lines -->
+          <div class="pad-box relative rounded-xl bg-light-surface-container-low border-2 border-light-primary overflow-hidden" style="width:${p}px;height:${p}px">
             <div class="pointer-events-none absolute inset-y-0 left-1/2 w-px border-l border-dashed border-light-outline-variant"></div>
             <div class="pointer-events-none absolute inset-x-0 top-1/2 h-px border-t border-dashed border-light-outline-variant"></div>
-            <!-- Optional trace character -->
-            <div class="trace-char ${showTrace ? '' : 'hidden'} pointer-events-none absolute inset-0 flex items-center justify-center font-display text-light-outline-variant select-none" style="font-size: 112px; line-height: 1;">${ch}</div>
-            <!-- Drawing canvas -->
-            <canvas id="pad-${idx}" width="176" height="176" class="writing-canvas relative z-10 w-full h-full cursor-crosshair"></canvas>
+            <div class="trace-char ${showTrace ? '' : 'hidden'} pointer-events-none absolute inset-0 flex items-center justify-center font-display text-light-outline-variant select-none" style="font-size: ${Math.round(p * 0.64)}px; line-height: 1;">${ch}</div>
+            <canvas id="pad-${idx}" width="176" height="176" class="writing-canvas relative z-10 w-full h-full cursor-crosshair" style="display:block;width:100%;height:100%;touch-action:none"></canvas>
           </div>
-          ${LS.writeZhuyin ? zhuyinPad(word, idx) : renderZhuyinCol(word, idx)}
+          ${LS.writeZhuyin ? zhuyinPad(word, idx, p) : renderZhuyinCol(word, idx)}
         </div>
       `).join('');
 
@@ -481,7 +537,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const r = rect();
         return { x: (e.clientX - r.left) * (canvas.width / (r.width || canvas.width)), y: (e.clientY - r.top) * (canvas.height / (r.height || canvas.height)) };
       }
-      function lineW() { const r = rect(); return (isZy ? 3.5 : 6) * (canvas.width / (r.width || canvas.width)); }
+      function lineW() {
+        const r = rect();
+        const css = isZy ? Math.max(3.5, Math.min(6, r.width / 20)) : Math.max(6, r.width / 26);
+        return css * (canvas.width / (r.width || canvas.width));
+      }
 
       canvas.addEventListener('pointerdown', e => {
         if (!e.isPrimary) return;          /* 忽略手掌等第二個觸點 */
@@ -489,6 +549,8 @@ document.addEventListener('DOMContentLoaded', function () {
         activeId = e.pointerId;
         hasStroke = true;
         canvas.dataset.drawn = '1';
+        canvas.dataset.strokes = String((+canvas.dataset.strokes || 0) + 1);
+        const box = canvas.closest('.pad-box'); if (box) box.style.borderColor = '';
         last = getPos(e);
         ctx.beginPath();
         ctx.arc(last.x, last.y, lineW() / 2, 0, Math.PI * 2);   /* 點一下也會留下筆跡 */
@@ -524,34 +586,127 @@ document.addEventListener('DOMContentLoaded', function () {
       canvas.addEventListener('contextmenu', e => e.preventDefault());
     }
 
+    function clearPad(canvas) {
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      delete canvas.dataset.drawn;
+      delete canvas.dataset.strokes;
+      const box = canvas.closest('.pad-box'); if (box) box.style.borderColor = '';
+    }
+
     function clearAllCanvases() {
-      document.querySelectorAll('.writing-canvas').forEach(canvas => {
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        delete canvas.dataset.drawn;
-      });
+      if (submitted) return;
+      document.querySelectorAll('.writing-canvas').forEach(clearPad);
       hasStroke = false;
     }
 
+    /* 注音無法可靠地用形狀比對，所以先檢查「有沒有認真寫」：筆畫數、高度要夠 */
+    function inkHeightRatio(canvas) {
+      const w = canvas.width, h = canvas.height, d = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+      let y0 = h, y1 = -1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 40) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      return y1 < 0 ? 0 : (y1 - y0 + 1) / h;
+    }
+    function zyEffort(canvas, info) {
+      const need = info.stack.length + (info.tone ? 1 : 0);
+      const strokes = +canvas.dataset.strokes || 0;
+      return strokes >= need && inkHeightRatio(canvas) >= Math.min(0.5, 0.18 * need);
+    }
+
+    function mark(canvas, kind) { const box = canvas.closest('.pad-box'); if (box) box.style.borderColor = COLOR[kind]; }
+
     function submitWriting() {
       if (submitted) return;
-      const pads = Array.from(document.querySelectorAll('.writing-canvas'));
-      if (LS.writeZhuyin ? !pads.every(c => c.dataset.drawn) : !hasStroke) {
-        document.getElementById('feedback-status').textContent = LS.writeZhuyin ? '每個字的國字和注音都要寫出來喔！' : '請先在田字格裡寫出國字喔！';
+      const word = WORDS[currentIndex], chars = word.split('');
+      const hanPads = chars.map((_, i) => document.getElementById('pad-' + i));
+      const zyPads = LS.writeZhuyin ? chars.map((_, i) => document.getElementById('zypad-' + i)) : [];
+      const fb = document.getElementById('feedback-status');
+      if (![...hanPads, ...zyPads].every(c => c.dataset.drawn)) {
+        fb.textContent = LS.writeZhuyin ? '每個字的國字和注音都要寫出來喔！' : '請先在田字格裡寫出國字喔！';
         return;
       }
-      submitted = true;
-      score += 1;
-      revealAnswer();
-      document.getElementById('stage-score').textContent = `${score} / ${WORDS.length}`;
-        OP.setScore(3, score);
-      document.getElementById('commander-message').textContent = `「寫得太棒了！對照底下的『${WORDS[currentIndex]}』，再獲得 1 顆能量塊！」`;
-      document.getElementById('feedback-status').textContent = LS.writeZhuyin ? `正確答案：「${WORDS[currentIndex]}」　注音：${zyText(WORDS[currentIndex])}　（對照後點「前往下一題」）` : '已完成對答案，點擊「前往下一題」繼續！';
-      speakText('寫得太棒了，' + WORDS[currentIndex]);
+      const res = hanPads.map((c, i) => Judge.han(c, chars[i]));
+      const hanBad = [], zyBad = [];
+      res.forEach((r, i) => { if (r.level === 'good') mark(hanPads[i], 'pass'); else if (r.level === 'near') mark(hanPads[i], 'near'); else { mark(hanPads[i], 'fail'); hanBad.push(i); } });
+      zyPads.forEach((c, i) => { if (zyEffort(c, zyAt(word, i))) mark(c, 'pass'); else { mark(c, 'fail'); zyBad.push(i); } });
 
-      const nextBtn = document.getElementById('btn-next');
-      nextBtn.disabled = false;
-      nextBtn.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-primary text-light-on-primary border-b-4 border-light-primary-container hover:bg-light-primary-container active:translate-y-0.5 transition-colors duration-state-change cursor-pointer';
+      if (hanBad.length || zyBad.length) {
+        attempts += 1;
+        const msgs = [];
+        if (hanBad.length) {
+          const names = hanBad.map(i => `第 ${i + 1} 個字「${chars[i]}」`).join('、');
+          const small = hanBad.some(i => res[i].level === 'small');
+          msgs.push(small ? `${names}寫得太小了，把字寫大、寫滿田字格` : `${names}還不太像，看看正確的字、筆畫寫清楚`);
+        }
+        if (zyBad.length) msgs.push(`第 ${zyBad.map(i => i + 1).join('、')} 個字的注音要寫齊（符號和聲調都要寫）`);
+        document.getElementById('commander-message').textContent = `「再試一次！${msgs.join('；')}。紅色框的格子重新寫一遍喔！」`;
+        fb.textContent = '紅色框的格子需要重寫（其他格子會保留）。';
+        hanBad.forEach(i => clearPad(hanPads[i]));
+        zyBad.forEach(i => clearPad(zyPads[i]));
+        hanBad.forEach(i => mark(hanPads[i], 'fail')); zyBad.forEach(i => mark(zyPads[i], 'fail'));
+        document.getElementById('fail-actions').classList.remove('hidden');
+        if (attempts >= 2) document.getElementById('btn-skip').classList.remove('hidden');
+        speakText('再試一次，把字寫大一點，寫清楚喔');
+        return;
+      }
+      finishPass(res.every(r => r.level === 'good') ? 'good' : 'near');
+    }
+
+    function finishPass(quality) {
+      submitted = true;
+      document.getElementById('fail-actions').classList.add('hidden');
+      document.getElementById('btn-submit-writing').classList.add('hidden');
+      revealAnswer();
+      if (LS.writeZhuyin) {
+        /* 注音由孩子對照答案自己誠實檢查 */
+        document.getElementById('commander-message').textContent = `「國字通過了！現在對照答案，檢查看看你的注音寫對了嗎？要誠實喔！」`;
+        document.getElementById('zy-check').dataset.q = quality;
+        document.getElementById('zy-check').classList.remove('hidden');
+      } else {
+        award(quality, true);
+      }
+    }
+
+    function zyAnswer(ok) {
+      const q = document.getElementById('zy-check').dataset.q || 'near';
+      document.getElementById('zy-check').classList.add('hidden');
+      award(q, ok);
+    }
+
+    function award(quality, zyOk) {
+      const word = WORDS[currentIndex];
+      let msg, speak;
+      if (assisted) {
+        msg = `「有看答案提示，這題不得分，不過有認真寫完喔！下一題不看答案試試看！」`; speak = '這題有看提示，不得分，下一題加油';
+      } else if (!zyOk) {
+        msg = `「國字寫對了！注音再對照一次、多練習幾遍，下次就能拿到能量塊！」`; speak = '國字寫對了，注音再練習一下';
+      } else {
+        score += 1;
+        msg = quality === 'good'
+          ? `「寫得太棒了！對照底下的『${word}』，獲得 1 顆能量塊！」`
+          : `「認得出來囉！有點歪歪的，多練習會更漂亮。獲得 1 顆能量塊！」`;
+        speak = quality === 'good' ? '寫得太棒了，' + word : '寫出來了，再多練習會更漂亮';
+        document.getElementById('stage-score').textContent = `${score} / ${WORDS.length}`;
+        OP.setScore(3, score);
+      }
+      document.getElementById('commander-message').textContent = msg;
+      document.getElementById('feedback-status').textContent = LS.writeZhuyin ? `正確答案：「${word}」　注音：${zyText(word)}　（對照後點「前往下一題」）` : '已完成對答案，點擊「前往下一題」繼續！';
+      speakText(speak);
+      setNext(true);
+    }
+
+    function skipQuestion() {
+      submitted = true;
+      document.getElementById('fail-actions').classList.add('hidden');
+      document.getElementById('btn-submit-writing').classList.add('hidden');
+      revealAnswer();
+      document.getElementById('commander-message').textContent = `「沒關係！先看看正確的『${WORDS[currentIndex]}』，記起來，下次再來挑戰。這題先不得分。」`;
+      setNext(true);
+    }
+
+    function parentConfirm() {
+      if (submitted) return;
+      if (!window.confirm('家長確認：孩子這題真的寫對了嗎？\n（確認後會直接通過這一題）')) return;
+      finishPass('near');
     }
 
     function nextQuestion() {
