@@ -372,6 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var c = document.getElementById('progress-segments');
       while (c.children.length > WORDS.length) c.removeChild(c.lastElementChild);
       while (c.children.length < WORDS.length) c.appendChild(c.children[0].cloneNode(true));
+      c.style.gridTemplateColumns = 'repeat(' + c.children.length + ', minmax(0, 1fr))';
       document.getElementById('stage-score').textContent = '0 / ' + WORDS.length;
     })();
     const DISTRACTOR_PARTS = ['ㄅ', 'ㄆ', 'ㄇ', 'ㄉ', 'ㄊ', 'ㄌ', 'ㄑ', 'ㄔ', 'ㄧ', 'ㄨ', 'ㄚ', 'ㄛ', 'ㄜ', 'ㄞ', 'ㄟ', 'ㄠ', 'ㄢ', 'ㄣ', 'ㄥ', 'ㄈ'];

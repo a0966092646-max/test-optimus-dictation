@@ -414,6 +414,19 @@ document.addEventListener('DOMContentLoaded', function () {
           </div>
         </section>
 
+        <!-- Recitation practice entry -->
+        <section aria-label="背課文練習" class="rounded-xl bg-light-surface-container-lowest border-2 border-light-primary p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-lg text-light-on-surface">背課文練習</h2>
+            <p class="font-label text-label-lg text-light-on-surface-variant">跟著唸、填空、排順序、默背，一步一步把這一課背起來！</p>
+            <p id="recite-status" class="font-label text-label-sm text-light-tertiary"></p>
+          </div>
+          <a href="recite.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg">開始背課文</span>
+          </a>
+        </section>
+
         <!-- Lesson Text & 8 Dictation Vocabulary Cards -->
         <section aria-label="課文與聽寫範圍預習" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
           <!-- Lesson Text Card -->
@@ -659,6 +672,12 @@ document.addEventListener('DOMContentLoaded', function () {
   
     renderLesson();
     refreshProgress();
+    (function () {
+      var p = { read: false, fill: 0, order: false, recall: false };
+      try { p = Object.assign(p, JSON.parse(localStorage.getItem('optimus_recite_L' + OP.lessonId()) || '{}')); } catch (e) {}
+      var done = [p.read ? '跟著唸' : '', p.fill ? '填空第 ' + p.fill + ' 級' : '', p.order ? '排順序' : '', p.recall ? '默背' : ''].filter(Boolean);
+      document.getElementById('recite-status').textContent = done.length ? '已完成：' + done.join('、') : '還沒開始練習';
+    })();
   </script>
 
 

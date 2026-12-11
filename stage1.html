@@ -371,6 +371,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var c = document.getElementById('progress-segments');
       while (c.children.length > QUESTIONS.length) c.removeChild(c.lastElementChild);
       while (c.children.length < QUESTIONS.length) c.appendChild(c.children[0].cloneNode(true));
+      c.style.gridTemplateColumns = 'repeat(' + c.children.length + ', minmax(0, 1fr))';
       document.getElementById('stage-score').textContent = '0 / ' + QUESTIONS.length;
     })();
 

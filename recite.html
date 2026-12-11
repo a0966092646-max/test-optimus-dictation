@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>背課文練習 — 翰林國語第二課《大風吹》</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'energon-gold': '#F59E0B',
+        'energon-gold-soft': '#FEF3C7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#B6191A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9352F',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#532A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#743D00',
+        'light-on-tertiary-container': '#FFA85D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#690005',
+        'dark-secondary-container': '#A0010D',
+        'dark-on-secondary-container': '#FFA99F',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#743D00',
+        'dark-on-tertiary-container': '#FFA85D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '900' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Reddit+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .bopomofo-col {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+    .bopomofo-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 20px;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+    .tone {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .tone-neutral {
+      line-height: 0.7;
+      margin-bottom: 2px;
+    }
+    .writing-canvas {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pad-box { touch-action: none; }
+    .zy-off .bopomofo-col { display: none; }
+    .blank { min-width: 2.2em; min-height: 1.6em; border-bottom: 3px dashed #9aa3c4; border-radius: 6px; padding: 0 .15em; }
+    .blank.sel { border-color: #00288E; background: #e8edff; }
+    .shake { animation: shk .3s; }
+    @keyframes shk { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  </style>
+<script src="lessons.js"></script>
+<script>
+(function () {
+  var LKEY = 'optimus_lesson_v1';
+  var LEGACY = { '2': 'optimus_progress_v1', '3': 'optimus_progress_L3' };
+  var DEFAULT = { s1: 0, s2: 0, s3: 0, d1: false, d2: false, d3: false };
+  var memLesson = null, mem = {};
+  function lessonId() {
+    try { var v = window.localStorage.getItem(LKEY); if (v && window.LESSONS[v]) return v; } catch (e) {}
+    if (memLesson) return memLesson;
+    var withWords = window.LESSON_ORDER.filter(function (k) { return window.LESSONS[k].words.length > 0; });
+    return (withWords.length ? withWords : window.LESSON_ORDER).slice(-1)[0];
+  }
+  function setLesson(id) { memLesson = id; try { window.localStorage.setItem(LKEY, id); } catch (e) {} }
+  function key() { var id = lessonId(); return LEGACY[id] || ('optimus_progress_L' + id); }
+  function load() {
+    try { var raw = window.localStorage.getItem(key()); var obj = raw ? JSON.parse(raw) : {}; return Object.assign({}, DEFAULT, obj); }
+    catch (e) { return Object.assign({}, DEFAULT, mem[lessonId()] || {}); }
+  }
+  function save(p) { mem[lessonId()] = p; try { window.localStorage.setItem(key(), JSON.stringify(p)); } catch (e) {} }
+  window.OP = {
+    lessonId: lessonId, setLesson: setLesson, load: load,
+    setScore: function (n, score) { var p = load(); p['s' + n] = Math.max(p['s' + n], score); save(p); },
+    complete: function (n, score) { var p = load(); if (typeof score === 'number') p['s' + n] = Math.max(p['s' + n], score); p['d' + n] = true; save(p); },
+    total: function () { var p = load(); return p.s1 + p.s2 + p.s3; },
+    reset: function () { save(Object.assign({}, DEFAULT)); }
+  };
+})();
+</script>
+<script>
+window.LS = window.LESSONS[OP.lessonId()];
+/* 取得某詞第 i 個字的注音（「一」依後一字自動變調：後面是四聲→ㄧˊ，其餘→ㄧˋ） */
+window.zyAt = function (str, i) {
+  var ch = str.charAt(i), base = LS.chars[ch];
+  var ov = LS.zyOverride;
+  if (ov) { for (var k in ov) { var p = str.indexOf(k); while (p !== -1) { if (i >= p && i < p + k.length && ov[k][i - p]) return ov[k][i - p]; p = str.indexOf(k, p + 1); } } }
+  if (ch === '一' && base && (str.charAt(i + 1) === '二' || str.charAt(i - 1) === '二')) return { stack: base.stack, tone: '' };
+  if (ch === '一' && base) {
+    var nx = LS.chars[str.charAt(i + 1)];
+    if (nx) { var nt = nx.tone === '˙' ? (nx.orig || 'ˋ') : nx.tone; return { stack: ['ㄧ'], tone: nt === 'ˋ' ? 'ˊ' : 'ˋ' }; }
+  }
+  return base;
+};
+window.zyText = function (word) {
+  return word.split('').map(function (c, i) { var z = zyAt(word, i); if (!z) return c; return (z.tone === '˙' ? '˙' : '') + z.stack.join('') + (z.tone && z.tone !== '˙' ? z.tone : ''); }).join(' ');
+};
+document.addEventListener('DOMContentLoaded', function () {
+  document.title = document.title.replace('翰林國語第二課《大風吹》', LS.short);
+  document.querySelectorAll('[data-lesson-label]').forEach(function (el) { el.textContent = LS[el.getAttribute('data-lesson-label')]; });
+});
+</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen bg-light-surface flex flex-col">
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-light-outline-variant px-page-margin py-gutter-md">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col">
+          <span class="font-title text-title-lg text-light-on-surface">背課文練習</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-lesson-label="book">翰林國語第一冊</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="btn-zy" onclick="toggleZy()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="font-label text-label-lg" id="zy-label">注音：顯示</span></button>
+          <a href="index.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="material-symbols-outlined" aria-hidden="true">home</span><span class="font-label text-label-lg">回基地</span></a>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 px-page-margin py-gutter-lg">
+      <div id="app" class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+        <section class="rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h1 class="font-title text-title-lg text-light-on-surface" id="rc-title"></h1>
+            <div id="rc-badges" class="flex flex-wrap gap-gutter-xs font-label text-label-sm"></div>
+          </div>
+          <div id="rc-tabs" class="flex flex-wrap gap-gutter-sm"></div>
+          <p id="rc-help" class="font-label text-label-lg text-light-on-surface-variant"></p>
+        </section>
+        <section id="rc-stage" class="rounded-xl bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"></section>
+        <div id="rc-toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-30 rounded-full bg-light-on-surface text-light-surface px-gutter-lg py-gutter-sm font-label text-label-lg"></div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const MODES = [
+      ['read', '1 跟著唸', '先聽一聽、跟著大聲唸，把每一句唸順。'],
+      ['fill', '2 填空', '點空格，再點下面的字，把缺的字補回去。'],
+      ['order', '3 排順序', '把打亂的句子，依課文的順序排好。'],
+      ['recall', '4 默背', '只看提示，自己背背看，再看答案對一對。']
+    ];
+    const LINES = LS.verse.slice();
+    const SKEY = 'optimus_recite_L' + OP.lessonId();
+    let mode = 'read', zyOn = true, fillLevel = 1, toastT = null;
+    let prog = { read: false, fill: 0, order: false, recall: false };
+    try { prog = Object.assign(prog, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch (e) {}
+    function saveProg() { try { localStorage.setItem(SKEY, JSON.stringify(prog)); } catch (e) {} }
+
+    function zyCol(z) {
+      const st = z.stack.map(s => '<span>' + s + '</span>').join('');
+      if (z.tone === '˙') return '<span class="bopomofo-col text-light-primary"><span class="bopomofo-stack"><span class="tone-neutral text-light-secondary">˙</span>' + st + '</span></span>';
+      return '<span class="bopomofo-col text-light-primary"><span class="bopomofo-stack">' + st + '</span>' + (z.tone ? '<span class="tone text-light-secondary">' + z.tone + '</span>' : '') + '</span>';
+    }
+    function charHtml(str, i) {
+      const z = zyAt(str, i);
+      return z ? '<span class="zhuyin-char"><span>' + str[i] + '</span>' + zyCol(z) + '</span>' : '<span>' + str[i] + '</span>';
+    }
+    function lineHtml(line, hide) {   /* hide: Set 或 函式(i)->true 表示這個字要蓋起來 */
+      return line.split('').map((ch, i) => {
+        if (ch === ' ') return '<span class="inline-block w-gutter-sm" aria-hidden="true"></span>';
+        if (hide && hide(i)) return hide.html ? hide.html(i) : '<span class="blank"></span>';
+        return LS.chars[ch] ? charHtml(line, i) : '<span>' + ch + '</span>';
+      }).join('');
+    }
+    const LINE_CLS = 'font-title text-title-lg flex flex-wrap items-center gap-x-gutter-xs gap-y-gutter-xs';
+    function speak(text, rate) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/ /g, ''));
+      u.lang = 'zh-TW'; u.rate = rate || 0.85;
+      window.speechSynthesis.speak(u);
+    }
+    function toast(msg) {
+      const t = document.getElementById('rc-toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 1800);
+    }
+    function shuffle(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    function toggleZy() {
+      zyOn = !zyOn;
+      document.getElementById('app').classList.toggle('zy-off', !zyOn);
+      document.getElementById('zy-label').textContent = '注音：' + (zyOn ? '顯示' : '隱藏');
+    }
+    function setMode(m) { mode = m; render(); window.scrollTo({ top: 0 }); }
+
+    function render() {
+      document.getElementById('rc-title').textContent = LS.title + '（' + LS.quote + '）';
+      document.getElementById('rc-badges').innerHTML = [
+        ['跟著唸', prog.read], ['填空', prog.fill > 0 ? '第 ' + prog.fill + ' 級' : false], ['排順序', prog.order], ['默背', prog.recall]
+      ].map(b => '<span class="px-gutter-sm py-1 rounded-full border-2 ' + (b[1] ? 'bg-energon-gold-soft border-energon-gold text-light-tertiary' : 'border-light-outline-variant text-light-on-surface-variant') + '">' + (b[1] ? '★ ' : '') + b[0] + (typeof b[1] === 'string' ? '・' + b[1] : '') + '</span>').join('');
+      document.getElementById('rc-tabs').innerHTML = MODES.map(m =>
+        '<button type="button" onclick="setMode(\'' + m[0] + '\')" class="' + (m[0] === mode ? 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change' : 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change') + '"><span class="font-label text-label-lg">' + m[1] + '</span></button>').join('');
+      document.getElementById('rc-help').textContent = MODES.filter(m => m[0] === mode)[0][2];
+      ({ read: renderRead, fill: renderFill, order: renderOrder, recall: renderRecall })[mode]();
+    }
+
+    /* ---------- 1 跟著唸 ---------- */
+    function renderRead() {
+      const st = document.getElementById('rc-stage');
+      st.innerHTML = '<div class="flex flex-wrap gap-gutter-sm"><button type="button" onclick="speak(LS.speak)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="material-symbols-outlined" aria-hidden="true">volume_up</span><span class="font-label text-label-lg">整課朗讀</span></button>' +
+        '<button type="button" onclick="speak(LS.speak, 0.6)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="material-symbols-outlined" aria-hidden="true">slow_motion_video</span><span class="font-label text-label-lg">慢慢唸</span></button></div>' +
+        LINES.map((l, i) => '<div class="flex items-center gap-gutter-sm rounded-lg bg-light-surface-container-low p-gutter-md"><button type="button" aria-label="聽這一句" onclick="speak(LINES[' + i + '])" class="w-11 h-11 shrink-0 rounded-full bg-light-surface-container border-2 border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">volume_up</span></button><div class="' + LINE_CLS + '">' + lineHtml(l) + '</div></div>').join('') +
+        '<div class="flex justify-end"><button type="button" onclick="prog.read=true;saveProg();toast(\'跟著唸完成！\');render()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change"><span class="font-label text-label-lg">我大聲唸完了</span></button></div>';
+    }
+
+    /* ---------- 2 填空 ---------- */
+    let FB = null;
+    function newFill() {
+      const frac = [0.25, 0.5, 0.8][fillLevel - 1], blanks = [];
+      LINES.forEach((line, li) => {
+        const cand = [];
+        line.split('').forEach((ch, i) => { if (LS.chars[ch] && ch !== '一' && ch !== '二') cand.push(i); });
+        const n = Math.min(cand.length, Math.max(1, Math.round(cand.length * frac)));
+        shuffle(cand).slice(0, n).forEach(i => blanks.push({ li: li, i: i, ch: line[i], done: false }));
+      });
+      const pool = Object.keys(LS.chars).filter(c => c !== '一' && c !== '二' && !blanks.some(b => b.ch === c));
+      const chips = shuffle(blanks.map(b => b.ch).concat(shuffle(pool).slice(0, 2))).map((c, k) => ({ id: k, ch: c, used: false }));
+      FB = { blanks: blanks, chips: chips, sel: 0, wrong: 0 };
+      FB.sel = 0;
+    }
+    function renderFill() {
+      if (!FB || FB.level !== fillLevel) { newFill(); FB.level = fillLevel; }
+      const st = document.getElementById('rc-stage');
+      const lv = [1, 2, 3].map(n => '<button type="button" onclick="fillLevel=' + n + ';FB=null;render()" class="' + (n === fillLevel ? 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change' : 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change') + '"><span class="font-label text-label-lg">第 ' + n + ' 級' + (n === 1 ? '（少）' : n === 2 ? '（中）' : '（多）') + '</span></button>').join('');
+      const lines = LINES.map((line, li) => {
+        const bl = {}; FB.blanks.forEach((b, k) => { if (b.li === li) bl[b.i] = k; });
+        const hide = i => bl[i] !== undefined;
+        hide.html = i => { const k = bl[i], b = FB.blanks[k];
+          return b.done ? '<span class="zhuyin-char" style="color:#2E7D32">' + charHtml(LINES[li], i) + '</span>'
+                        : '<button type="button" onclick="selBlank(' + k + ')" class="blank ' + (FB.sel === k ? 'sel' : '') + '" aria-label="空格"></button>'; };
+        return '<div class="' + LINE_CLS + '">' + lineHtml(line, hide) + '</div>';
+      }).join('');
+      const chips = FB.chips.map(c => '<button type="button" ' + (c.used ? 'disabled style="opacity:.25"' : '') + ' onclick="pickChip(' + c.id + ')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change font-headline text-headline-md" style="min-width:64px">' + charHtml(c.ch, 0) + '</button>').join('');
+      const left = FB.blanks.filter(b => !b.done).length;
+      st.innerHTML = '<div class="flex flex-wrap gap-gutter-sm">' + lv + '</div>' + lines +
+        '<div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm"><span class="font-label text-label-sm text-light-on-surface-variant">還剩 ' + left + ' 個空格</span><div class="flex flex-wrap gap-gutter-sm">' + chips + '</div></div>' +
+        (left ? '' : '<div class="rounded-lg bg-energon-gold-soft border-2 border-energon-gold p-gutter-md font-label text-label-lg text-light-tertiary">' + (FB.wrong === 0 ? '太厲害了！全部一次就答對 ⭐⭐⭐' : FB.wrong <= 2 ? '很棒！只錯了 ' + FB.wrong + ' 次 ⭐⭐' : '完成了！再玩一次會更熟喔 ⭐') + '</div><div class="flex flex-wrap gap-gutter-sm justify-end"><button type="button" onclick="FB=null;render()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="font-label text-label-lg">再玩一次</span></button>' + (fillLevel < 3 ? '<button type="button" onclick="fillLevel++;FB=null;render()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change"><span class="font-label text-label-lg">挑戰下一級</span></button>' : '') + '</div>');
+    }
+    function selBlank(k) { FB.sel = k; renderFill(); }
+    function pickChip(id) {
+      const c = FB.chips[id];
+      let b = FB.blanks[FB.sel];
+      if (!b || b.done) { FB.sel = FB.blanks.findIndex(x => !x.done); b = FB.blanks[FB.sel]; }
+      if (!b) return;
+      if (c.ch === b.ch) {
+        b.done = true; c.used = true;
+        const nx = FB.blanks.findIndex(x => !x.done);
+        FB.sel = nx;
+        if (nx < 0) { prog.fill = Math.max(prog.fill, fillLevel); saveProg(); speak(LS.speak); }
+      } else { FB.wrong += 1; toast('再想一想，這個空格要填什麼字？'); }
+      renderFill();
+      if (!FB.blanks.every(x => x.done)) return;
+      render();
+    }
+
+    /* ---------- 3 排順序 ---------- */
+    let OB = null;
+    function newOrder() {
+      let idx = LINES.map((_, i) => i), tries = 0;
+      do { idx = shuffle(idx); tries++; } while (tries < 20 && idx.every((v, i) => LINES[v] === LINES[i]) && LINES.length > 1);
+      OB = { pool: idx, slots: LINES.map(() => null), checked: false };
+    }
+    function renderOrder() {
+      if (!OB) newOrder();
+      const st = document.getElementById('rc-stage');
+      const slots = OB.slots.map((v, k) => {
+        const wrong = OB.checked && v !== null && LINES[v] !== LINES[k];
+        return '<button type="button" ' + (v === null ? 'disabled' : 'onclick="unplace(' + k + ')"') + ' class="flex items-center gap-gutter-sm text-left rounded-lg p-gutter-sm border-2 ' + (v === null ? 'border-dashed border-light-outline-variant' : wrong ? 'border-light-error bg-light-error-container' : 'border-light-primary bg-light-surface-container-low') + '"><span class="w-9 h-9 shrink-0 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-lg">' + (k + 1) + '</span><span class="' + LINE_CLS + '">' + (v === null ? '<span class="font-label text-label-lg text-light-outline-variant">點下面的句子放到這裡</span>' : lineHtml(LINES[v])) + '</span></button>';
+      }).join('');
+      const pool = OB.pool.map(v => '<button type="button" onclick="place(' + v + ')" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change ' + LINE_CLS + '" style="justify-content:flex-start">' + lineHtml(LINES[v]) + '</button>').join('');
+      const full = OB.slots.every(v => v !== null);
+      const ok = full && OB.slots.every((v, k) => LINES[v] === LINES[k]);
+      st.innerHTML = '<div class="flex flex-col gap-gutter-sm">' + slots + '</div>' +
+        (OB.pool.length ? '<div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">' + pool + '</div>' : '') +
+        (ok ? '<div class="rounded-lg bg-energon-gold-soft border-2 border-energon-gold p-gutter-md font-label text-label-lg text-light-tertiary">排對了！把課文大聲唸一遍吧 ⭐</div>' : full && OB.checked ? '<div class="font-label text-label-lg text-light-error">紅色的位置不對，點一下把它拿下來重排。</div>' : '') +
+        '<div class="flex flex-wrap gap-gutter-sm justify-end"><button type="button" onclick="OB=null;render()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="font-label text-label-lg">重新打亂</span></button>' +
+        (full && !ok ? '<button type="button" onclick="OB.checked=true;renderOrder()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change"><span class="font-label text-label-lg">檢查答案</span></button>' : '') + '</div>';
+      if (ok && !prog.order) { prog.order = true; saveProg(); speak(LS.speak); render(); }
+    }
+    function place(v) { const k = OB.slots.indexOf(null); if (k < 0) return; OB.slots[k] = v; OB.pool.splice(OB.pool.indexOf(v), 1); OB.checked = false; renderOrder(); }
+    function unplace(k) { OB.pool.push(OB.slots[k]); OB.slots[k] = null; OB.checked = false; renderOrder(); }
+
+    /* ---------- 4 默背 ---------- */
+    let RB = null;
+    function renderRecall() {
+      if (!RB) RB = { cue: 'first', open: LINES.map(() => false), ok: LINES.map(() => false) };
+      const st = document.getElementById('rc-stage');
+      const first = '<button type="button" onclick="RB.cue=\'first\';renderRecall()" class="' + (RB.cue === 'first' ? 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change' : 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change') + '"><span class="font-label text-label-lg">提示第一個字</span></button>';
+      const none = '<button type="button" onclick="RB.cue=\'none\';renderRecall()" class="' + (RB.cue === 'none' ? 'inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change' : 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change') + '"><span class="font-label text-label-lg">全部蓋起來</span></button>';
+      const cards = LINES.map((l, i) => {
+        const hide = j => !!LS.chars[l[j]] && (RB.cue === 'first' ? j > firstIdx(l) : true);
+        hide.html = () => '<span class="blank" style="min-width:1.4em"></span>';
+        const shown = RB.open[i] ? lineHtml(l) : lineHtml(l, hide);
+        return '<div class="rounded-lg bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm' + (RB.ok[i] ? ' border-2 border-energon-gold' : '') + '"><div class="font-label text-label-sm text-light-on-surface-variant">第 ' + (i + 1) + ' 句' + (RB.ok[i] ? '　★ 背出來了' : '') + '</div><div class="' + LINE_CLS + '">' + shown + '</div>' +
+          '<div class="flex flex-wrap gap-gutter-sm">' + (RB.open[i]
+            ? '<button type="button" onclick="speak(LINES[' + i + '])" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="material-symbols-outlined" aria-hidden="true">volume_up</span><span class="font-label text-label-lg">聽一聽</span></button><button type="button" onclick="RB.ok[' + i + ']=true;RB.open[' + i + ']=false;recallDone()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[48px] rounded-lg bg-light-secondary text-light-on-secondary border-b-4 border-light-secondary-container hover:bg-light-secondary-container active:translate-y-0.5 transition-transform duration-state-change"><span class="font-label text-label-lg">我背對了</span></button><button type="button" onclick="RB.open[' + i + ']=false;RB.ok[' + i + ']=false;renderRecall()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="font-label text-label-lg">還不熟，再背一次</span></button>'
+            : '<button type="button" onclick="RB.open[' + i + ']=true;renderRecall()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[48px] rounded-lg bg-light-surface-container text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container-high active:translate-y-0.5 transition-colors duration-state-change"><span class="font-label text-label-lg">看答案</span></button>') + '</div></div>';
+      }).join('');
+      st.innerHTML = '<div class="flex flex-wrap gap-gutter-sm">' + first + none + '</div>' + cards +
+        (RB.ok.every(Boolean) ? '<div class="rounded-lg bg-energon-gold-soft border-2 border-energon-gold p-gutter-md font-label text-label-lg text-light-tertiary">每一句都背出來了！試試「全部蓋起來」再背一次 ⭐</div>' : '');
+    }
+    function firstIdx(l) { for (let i = 0; i < l.length; i++) if (LS.chars[l[i]]) return i; return 0; }
+    function recallDone() {
+      if (RB.ok.every(Boolean) && !prog.recall) { prog.recall = true; saveProg(); }
+      renderRecall();
+      if (RB.ok.every(Boolean)) render();
+    }
+
+    document.title = document.title.replace('翰林國語第二課《大風吹》', LS.short);
+    render();
+  </script>
+</body></html>
